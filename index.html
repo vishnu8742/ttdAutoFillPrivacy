@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Fill for TTD Bookings (Unofficial)</title>
-<meta name="description" content="A free browser extension that saves your family's details once and fills the TTD (Tirumala Tirupati Devasthanams) darshan booking form in one click. Nothing leaves your browser. Unofficial — not affiliated with TTD.">
+<title>Auto Fill for TTD Bookings (Unofficial) &mdash; Tirupati / Tirumala darshan form filler</title>
+<meta name="description" content="A free browser extension that saves your family's details once and fills the TTD (Tirumala Tirupati Devasthanams) darshan booking form in one click — on Chrome, Edge, Brave, Firefox, and Firefox for Android. Nothing leaves your browser. Unofficial — not affiliated with TTD.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ttdbooking.in/">
 
@@ -26,16 +26,6 @@
 
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23b4500f'/><g fill='%23fff'><circle cx='12' cy='3.6' r='.9'/><path d='M12 4 L13.5 7 L10.5 7 Z'/><rect x='9.1' y='7.6' width='5.8' height='2' rx='.5'/><rect x='7.7' y='10.4' width='8.6' height='2' rx='.5'/><rect x='6.2' y='13.2' width='11.5' height='2' rx='.5'/><rect x='4.8' y='16' width='14.4' height='2' rx='.5'/></g></svg>">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QZ1QXWTXN7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QZ1QXWTXN7');
-</script>
-
 <style>
 /* ---------- tokens ---------- */
 :root{
@@ -248,7 +238,7 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   "image": "https://ttdbooking.in/assets/og-image.png",
   "description": "A free, unofficial browser extension that saves your family's details once and fills the TTD (Tirumala Tirupati Devasthanams) darshan booking form in a single click. No server, no account, no analytics — nothing leaves your browser.",
   "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Chrome, Edge, Brave, Firefox",
+  "operatingSystem": "Chrome, Edge, Brave, Firefox, Firefox for Android",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -291,7 +281,7 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
       "name": "Can I use it on my phone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is a desktop browser extension, so it runs in Chrome, Edge, Brave and Firefox on a computer. Mobile browsers do not support extensions in the same way."
+        "text": "On Firefox for Android, yes \u2014 the full extension works there. Chrome, Edge and Brave do not support extensions on Android at all, so on a phone Firefox is the only option; on a computer, all four browsers work."
       }
     },
     {
@@ -362,16 +352,16 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   form in a single click.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+    <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Add to Chrome
     </a>
-    <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">
+    <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Add to Firefox
     </a>
   </div>
-  <p class="fine">Free &middot; no account &middot; no ads &middot; Chrome, Edge, Brave and Firefox on desktop</p>
+  <p class="fine">Free &middot; no account &middot; no ads &middot; Chrome, Edge, Brave and Firefox on desktop &mdash; and <a href="#android">Firefox for Android too</a></p>
 
   <div class="shot">
     <img src="assets/popup.png" width="373" height="588"
@@ -441,6 +431,37 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
     <small>The extension stops the moment the form is filled. It never submits, never books,
     never pays and never touches a captcha. It gives you no advantage in getting a slot &mdash;
     it only spares you the typing.</small>
+  </div>
+</section>
+</div>
+
+<div class="wrap"><div class="orn"><i></i>
+  <svg width="26" height="28" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="2.9" r="0.95"/><path d="M12 3.3 L13.6 6.4 L10.4 6.4 Z"/><rect x="9.5" y="6.6" width="5" height="2.3" rx="0.4"/><rect x="8.2" y="9.2" width="7.6" height="2.5" rx="0.4"/><rect x="6.7" y="12.0" width="10.6" height="2.7" rx="0.4"/><rect x="5.0" y="15.0" width="14" height="2.9" rx="0.4"/><rect x="3.0" y="18.2" width="18" height="3.2" rx="0.4"/><rect x="1" y="24.4" width="22" height="1.6" rx="0.3"/></svg>
+<i></i></div></div>
+
+<!-- ============ ANDROID ============ -->
+<div class="wrap">
+<section class="narrow" id="android" style="padding:8px 0 0;text-align:center">
+  <span class="eyebrow">On your phone</span>
+  <h2 class="serif" style="font-size:clamp(24px,3.8vw,30px);line-height:1.2;margin:16px 0 12px">
+    Firefox for Android works too</h2>
+  <p class="lede" style="margin:0 auto 30px">Yes, really &mdash; the full extension, on your phone.</p>
+
+  <div class="note" style="text-align:left">
+    <span class="lab">Set it up on Android</span>
+    <ol style="margin:0;padding-left:20px">
+      <li style="margin:9px 0">Install <strong>Firefox</strong> from the Play Store, if you don&rsquo;t have it already &mdash; version 142 or newer.</li>
+      <li style="margin:9px 0">Open <a href="https://addons.mozilla.org/android/addon/auto-fill-for-ttd-bookings/">this page in Firefox</a> and tap <strong>Add to Firefox</strong>.</li>
+      <li style="margin:9px 0">Tap the &#8942; menu &rarr; <strong>Extensions</strong> &rarr; <strong>Auto Fill for TTD Bookings</strong> to open it and save your family.</li>
+      <li style="margin:9px 0">Book as normal at the TTD site in Firefox. The Auto&nbsp;Fill button appears on the pilgrim details page.</li>
+    </ol>
+  </div>
+
+  <div class="note" style="text-align:left;margin-top:14px">
+    <span class="lab">Chrome on Android will not work</span>
+    Chrome for Android does not support extensions at all &mdash; that is Google&rsquo;s
+    decision, not something this extension can work around. On a phone, Firefox is the
+    only option.
   </div>
 </section>
 </div>
@@ -537,8 +558,10 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
 
   <details>
     <summary>Can I use it on my phone?</summary>
-    <p>It is a desktop browser extension, so it runs in Chrome, Edge, Brave and Firefox on a
-    computer. Mobile browsers do not support extensions in the same way.</p>
+    <p>On <strong>Firefox for Android</strong>, yes &mdash; the full extension works there.
+    Chrome, Edge and Brave do not support extensions on Android at all, so on a phone
+    Firefox is the only option; on a computer, all four browsers work. See
+    &ldquo;<a href="#android">On your phone</a>&rdquo; above for the setup steps.</p>
   </details>
 
   <details>
@@ -573,8 +596,8 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   <h2>Save the typing for the journey.</h2>
   <p class="lede">Install it once, and every darshan booking after this one takes a click.</p>
   <div class="cta">
-    <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
-    <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
+    <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+    <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
   </div>
   <p class="fine">Free, and it always will be.</p>
 </section>
