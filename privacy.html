@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://ttdbooking.in/assets/og-image.png">
 
 <meta name="theme-color" content="#fbf7f0">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23b4500f'/><g fill='%23fff'><circle cx='12' cy='3.6' r='.9'/><path d='M12 4 L13.5 7 L10.5 7 Z'/><rect x='9.1' y='7.6' width='5.8' height='2' rx='.5'/><rect x='7.7' y='10.4' width='8.6' height='2' rx='.5'/><rect x='6.2' y='13.2' width='11.5' height='2' rx='.5'/><rect x='4.8' y='16' width='14.4' height='2' rx='.5'/></g></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='27' fill='%23c4800f'/><g transform='translate(14.5 5) scale(0.455)'><path d='M55 20 C50 20 46 24 45 32 L44 150 C44 175 50 195 62 208 C72 218 85 222 100 222 C115 222 128 218 138 208 C150 195 156 175 156 150 L155 32 C154 24 150 20 145 20 C140 20 136 24 135 32 L136 150 C136 168 132 182 124 190 C116 197 108 200 100 200 C92 200 84 197 76 190 C68 182 64 168 64 150 L65 32 C64 24 60 20 55 20 Z' fill='%23ffffff'/><path d='M100 60 C93 84 88 108 88 130 C88 148 93 160 100 166 C107 160 112 148 112 130 C112 108 107 84 100 60 Z' fill='%23f7e2ab'/></g></svg>">
 <style>
 :root{
   color-scheme:light dark;
@@ -54,8 +54,8 @@ a{color:var(--gold)}
 .topbar{display:flex;align-items:center;gap:12px;padding:22px 0 0}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
 .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(145deg,var(--flame-1),var(--flame-2));
-  box-shadow:0 4px 12px rgba(180,80,15,.3)}
+  background:linear-gradient(145deg,var(--flame-2),var(--flame-1));
+  box-shadow:0 4px 12px rgba(196,128,15,.35)}
 .logo b{font:500 15.5px/1 var(--serif)}
 .topbar .sp{flex:1}
 .topbar a.q{font-size:14px;text-decoration:none;color:var(--mute)}
@@ -103,6 +103,10 @@ footer nav a{text-decoration:none}
 footer nav a:hover{text-decoration:underline}
 footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   line-height:1.7;color:var(--mute)}
+@media (max-width:560px){
+  .topbar a.q.hide-sm{display:none}
+  .logo b{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -111,18 +115,16 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   <div class="topbar">
     <a class="logo" href="./">
       <span class="mark">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="2.9" r="0.95"/><path d="M12 3.3 L13.6 6.4 L10.4 6.4 Z"/>
-          <rect x="9.12" y="6.24" width="5.76" height="2.15" rx="0.5"/>
-          <rect x="7.68" y="9.12" width="8.64" height="2.15" rx="0.5"/>
-          <rect x="6.24" y="12" width="11.52" height="2.15" rx="0.5"/>
-          <rect x="4.8" y="14.88" width="14.4" height="2.15" rx="0.5"/>
-          <rect x="3.84" y="17.76" width="16.32" height="1.9" rx="0.5"/>
+        <svg viewBox="0 0 200 240" width="18" height="22" aria-hidden="true">
+          <path d="M55 20 C50 20 46 24 45 32 L44 150 C44 175 50 195 62 208 C72 218 85 222 100 222 C115 222 128 218 138 208 C150 195 156 175 156 150 L155 32 C154 24 150 20 145 20 C140 20 136 24 135 32 L136 150 C136 168 132 182 124 190 C116 197 108 200 100 200 C92 200 84 197 76 190 C68 182 64 168 64 150 L65 32 C64 24 60 20 55 20 Z" fill="#fff"/>
+          <path d="M100 60 C93 84 88 108 88 130 C88 148 93 160 100 166 C107 160 112 148 112 130 C112 108 107 84 100 60 Z" fill="#f7e2ab"/>
         </svg>
       </span>
       <b>Auto&nbsp;Fill for TTD Bookings</b>
     </a>
     <span class="sp"></span>
+    <a class="q hide-sm" href="./#free">Free forever</a>
+    <a class="q hide-sm" href="./#share">Share</a>
     <a class="q" href="./">&larr; Home</a>
   </div>
 
@@ -141,6 +143,8 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
 <p><strong>The developer collects nothing.</strong> There is no server, no account, no analytics,
 no advertising and no third-party service of any kind. Everything you type stays in your own
 browser profile on your own device.</p>
+<p><strong>The extension is free forever.</strong> There is no paywall, no subscription and no
+premium tier. It never blocks your booking and never asks you to pay to use it.</p>
 
 <h2>What the extension stores</h2>
 <p>Only what you enter yourself, in the extension&rsquo;s Settings page:</p>
@@ -206,7 +210,8 @@ your browser profile, on your computer. It is:</p>
 <p>After a booking is confirmed, and from the extension menu, the extension can show a UPI QR
 code inviting a voluntary tip to the developer. The QR image is generated on your device.
 <strong>No payment is processed by the extension</strong>, and it never sees whether, or how
-much, you paid. &ldquo;Don&rsquo;t ask again&rdquo; stops it permanently.</p>
+much, you paid. The prompt never blocks a booking and never locks a feature.
+&ldquo;Don&rsquo;t ask again&rdquo; stops it permanently.</p>
 
 <h2>Deleting your data</h2>
 <ul>
@@ -233,13 +238,15 @@ above. Nothing new is transmitted; there is still no server and no network reque
 </main>
 
 <div class="orn"><i></i>
-  <svg width="26" height="28" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="2.9" r="0.95"/><path d="M12 3.3 L13.6 6.4 L10.4 6.4 Z"/><rect x="9.5" y="6.6" width="5" height="2.3" rx="0.4"/><rect x="8.2" y="9.2" width="7.6" height="2.5" rx="0.4"/><rect x="6.7" y="12.0" width="10.6" height="2.7" rx="0.4"/><rect x="5.0" y="15.0" width="14" height="2.9" rx="0.4"/><rect x="3.0" y="18.2" width="18" height="3.2" rx="0.4"/><rect x="1" y="24.4" width="22" height="1.6" rx="0.3"/></svg>
+  <svg width="24" height="28" viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><path d="M55 20 C50 20 46 24 45 32 L44 150 C44 175 50 195 62 208 C72 218 85 222 100 222 C115 222 128 218 138 208 C150 195 156 175 156 150 L155 32 C154 24 150 20 145 20 C140 20 136 24 135 32 L136 150 C136 168 132 182 124 190 C116 197 108 200 100 200 C92 200 84 197 76 190 C68 182 64 168 64 150 L65 32 C64 24 60 20 55 20 Z"/><path d="M100 60 C93 84 88 108 88 130 C88 148 93 160 100 166 C107 160 112 148 112 130 C112 108 107 84 100 60 Z" fill="var(--flame-1)"/></svg>
 <i></i></div>
 
 <footer>
   <nav>
     <a href="./">Home</a>
     <a href="./#how">How it works</a>
+    <a href="./#free">Free forever</a>
+    <a href="./#share">Share</a>
     <a href="mailto:vishnu@ttdbooking.in">Contact</a>
   </nav>
   <small>ttdbooking.in &mdash; an independent project, not affiliated with, authorised by or
