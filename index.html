@@ -3,25 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Fill for TTD Bookings (Unofficial) &mdash; Tirupati / Tirumala darshan form filler</title>
-<meta name="description" content="A free browser extension that saves your family's details once and fills the TTD (Tirumala Tirupati Devasthanams) darshan booking form in one click. Free forever, no paywall, never blocks your booking. Chrome, Edge, Brave, Firefox and Firefox for Android. Nothing leaves your browser. Unofficial — not affiliated with TTD.">
+<title>TTD Booking Autofill &mdash; Free Tirumala Darshan Form Filler</title>
+<meta name="description" content="Free, unofficial browser extension that fills the TTD and Tirumala darshan booking form in one click. Save your family once. Chrome, Edge, Brave and Firefox. No paywall, nothing leaves your browser.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ttdbooking.in/">
+<link rel="alternate" hreflang="en" href="https://ttdbooking.in/">
+<link rel="alternate" hreflang="te" href="https://ttdbooking.in/te/">
+<link rel="alternate" hreflang="ta" href="https://ttdbooking.in/ta/">
+<link rel="alternate" hreflang="hi" href="https://ttdbooking.in/hi/">
+<link rel="alternate" hreflang="x-default" href="https://ttdbooking.in/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Auto Fill for TTD Bookings">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://ttdbooking.in/">
-<meta property="og:title" content="Auto Fill for TTD Bookings (Unofficial)">
-<meta property="og:description" content="Your family, saved once. Every TTD darshan booking form filled in a single click. Free forever, no paywall, nothing leaves your browser.">
+<meta property="og:title" content="TTD Booking Autofill (Free, Unofficial)">
+<meta property="og:description" content="Your family, saved once. The Tirumala darshan booking form fills in a single click. Free forever, no paywall, nothing leaves your browser.">
 <meta property="og:image" content="https://ttdbooking.in/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Auto Fill for TTD Bookings — your family, saved once. The darshan form fills itself.">
+<meta property="og:image:alt" content="TTD Booking Autofill — your family, saved once. The Tirumala darshan form fills itself.">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Auto Fill for TTD Bookings (Unofficial)">
-<meta name="twitter:description" content="Your family, saved once. Every TTD darshan booking form filled in a single click. Free forever, nothing leaves your browser.">
+<meta name="twitter:title" content="TTD Booking Autofill (Free, Unofficial)">
+<meta name="twitter:description" content="Your family, saved once. The Tirumala darshan booking form fills in a single click. Free forever, nothing leaves your browser.">
 <meta name="twitter:image" content="https://ttdbooking.in/assets/og-image.png">
 
 <meta name="theme-color" content="#fbf7f0">
@@ -130,6 +135,7 @@ em{font-style:italic}
 .btn.primary:hover{box-shadow:0 14px 30px -10px rgba(180,80,15,.7);transform:translateY(-2px)}
 
 .fine{font-size:13.5px;color:var(--mute);margin-top:18px;line-height:1.7}
+.synonyms{font-size:12.5px;color:var(--mute);margin-top:9px;line-height:1.6;max-width:34em}
 .freechip{display:inline-flex;align-items:center;gap:6px;
   font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
   border:1px solid var(--gold-line);border-radius:999px;padding:6px 11px;margin-right:8px;
@@ -543,6 +549,62 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
         "@type": "Answer",
         "text": "TTD updates its booking form from time to time, which can move or rename fields. Fill the missing ones by hand for now, and please email me what you saw — that is how this gets fixed."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a TTD booking autofill extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This is a free, unofficial browser extension for Chrome, Edge, Brave and Firefox that fills the TTD and Tirumala darshan booking form from details you save once. It is independent and not affiliated with TTD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from my browser's autofill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A browser's built-in autofill fills one field at a time and does not understand TTD's pilgrim table. This extension keeps a family list and writes each pilgrim row, plus the contact block, in order with one click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it book or submit the form for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only types your saved details into the form. You still review everything, solve the captcha, pay and submit yourself. It never submits, books or pays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No account, no sign-in and no server. Details stay in your browser's private extension storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is TTD darshan free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TTD offers both free and paid darshan options, and prices and rules change from time to time. Check TTD's official portal for the current details. This extension is free and never sells tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pilgrims can I book at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TTD allows up to six pilgrims per booking. You can save more people in the extension and tick the six who are travelling on this trip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the official TTD booking website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Booking happens on TTD's own official portal at tirupatibalaji.ap.gov.in and tirumala.org. This extension only helps fill the form and is not the booking website."
+      }
     }
   ]
 }
@@ -568,6 +630,9 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <a class="hide-sm" href="#free">Free forever</a>
       <a href="#share">Share</a>
       <a href="privacy.html">Privacy</a>
+      <a class="hide-sm" href="te/" hreflang="te" lang="te">తెలుగు</a>
+      <a class="hide-sm" href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
+      <a class="hide-sm" href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
     </nav>
   </div>
 </div>
@@ -579,10 +644,11 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 <section class="hero">
   <div class="hero-copy reveal">
     <span class="eyebrow">Unofficial &middot; nothing leaves your browser</span>
-    <h1>Your family, saved once.<em>The darshan form fills itself.</em></h1>
-    <p class="lede">A browser extension that quietly remembers who travels with you &mdash;
-    names, ages, photo IDs, contact details &mdash; and writes them into the TTD booking
-    form in a single click.</p>
+    <h1>TTD booking autofill.<em>Your family, saved once. The darshan form fills itself.</em></h1>
+    <p class="lede">Quietly remembers who travels with you &mdash; names, ages, photo IDs,
+    contact details &mdash; and writes them into the TTD booking form in a single click.
+    That is <a href="ttd-booking-autofill.html">TTD booking autofill</a>, built for families
+    booking Tirumala darshan together.</p>
 
     <div class="cta">
       <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">
@@ -595,6 +661,8 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       </a>
     </div>
     <p class="fine"><span class="freechip"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.6l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 15.4 6.4 18.6l1.4-6.2L3 8.1l6.4-.6z"/></svg>Free forever</span>no account &middot; no ads &middot; never a paywall<br>Chrome, Edge, Brave and Firefox on desktop &mdash; and <a href="#android">Firefox for Android too</a></p>
+    <p class="synonyms">Also searched as TTD auto fill, TTD autofill, TTD form filler,
+    TTD booking helper and <a href="ttd-booking-extension.html">TTD booking extension</a>.</p>
   </div>
 
   <div class="hero-art reveal">
@@ -988,6 +1056,53 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
     the missing ones by hand for now, and please email me what you saw &mdash; that is how
     this gets fixed.</p>
   </details>
+
+  <details>
+    <summary>Is there a TTD booking autofill extension?</summary>
+    <p>Yes. This is a free, unofficial browser extension for Chrome, Edge, Brave and
+    Firefox that fills the TTD and Tirumala darshan booking form from details you save
+    once. It is independent and not affiliated with TTD.</p>
+  </details>
+
+  <details>
+    <summary>How is this different from my browser&rsquo;s autofill?</summary>
+    <p>A browser&rsquo;s built-in autofill fills one field at a time and does not understand
+    TTD&rsquo;s pilgrim table. This extension keeps a family list and writes each pilgrim
+    row, plus the contact block, in order with one click.</p>
+  </details>
+
+  <details>
+    <summary>Does it book or submit the form for me?</summary>
+    <p>No. It only types your saved details into the form. You still review everything,
+    solve the captcha, pay and submit yourself. It never submits, books or pays.</p>
+  </details>
+
+  <details>
+    <summary>Do I need an account?</summary>
+    <p>No account, no sign-in and no server. Details stay in your browser&rsquo;s private
+    extension storage.</p>
+  </details>
+
+  <details>
+    <summary>Is TTD darshan free?</summary>
+    <p>TTD offers both free and paid darshan options, and prices and rules change from time
+    to time. Check TTD&rsquo;s official portal for the current details. This extension is
+    free and never sells tickets.</p>
+  </details>
+
+  <details>
+    <summary>How many pilgrims can I book at once?</summary>
+    <p>TTD allows up to six pilgrims per booking. You can save more people in the extension
+    and tick the six who are travelling on this trip.</p>
+  </details>
+
+  <details>
+    <summary>Where is the official TTD booking website?</summary>
+    <p>Booking happens on TTD&rsquo;s own official portal at
+    <a href="https://tirupatibalaji.ap.gov.in/" target="_blank" rel="noopener noreferrer">tirupatibalaji.ap.gov.in</a>
+    and <a href="https://tirumala.org/" target="_blank" rel="noopener noreferrer">tirumala.org</a>.
+    This extension only helps fill the form and is not the booking website.</p>
+  </details>
 </section>
 </div>
 
@@ -1023,6 +1138,16 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <a href="#how">How it works</a>
       <a href="#free">Free forever</a>
       <a href="#share">Share</a>
+      <a href="ttd-booking-autofill.html">TTD autofill</a>
+      <a href="ttd-booking-extension.html">TTD booking extension</a>
+      <a href="ttd-booking-release-dates.html">Release dates</a>
+      <a href="how-to-book-tirumala-darshan-online-fast.html">Book fast</a>
+      <a href="ttd-darshan-ticket-types.html">Ticket types</a>
+      <a href="ttd-darshan-aadhaar-id-rules.html">ID and Aadhaar</a>
+      <a href="ttd-booking-for-family.html">Family booking</a>
+      <a href="te/" hreflang="te" lang="te">తెలుగు</a>
+      <a href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
+      <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="mailto:vishnu@ttdbooking.in">Contact</a>
     </nav>
