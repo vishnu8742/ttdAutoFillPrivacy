@@ -93,11 +93,12 @@ Comment on the issue:
 
 ### Security
 
-- Only the repository owner (`OWNER`) and collaborators (`MEMBER`, `COLLABORATOR`) can approve. The workflow checks this before running; the script checks again.
-- The issue must carry the `ttd-approval` label. Only collaborators can add labels.
+- Only the repository **owner** can approve (`OWNER` or the owner login). Collaborators and random commenters cannot.
+- The workflow runs only on the **bot-created issue** that carries the `ttd-approval` label. A look-alike issue from another user is ignored, and only collaborators can add labels.
 - The workflow uses the short-lived `GITHUB_TOKEN`; there is no third-party bot token.
 - Every approval is a permanent, timestamped issue comment plus a commit: a real audit trail.
 - The watcher is event-driven, so there is no polling and no delay.
+- On a public repo anyone can read or comment, but non-owner comments are skipped before the job runs. You can also lock the issue conversation to stop random comments; the bot and you can still update it.
 
 ### Notes
 

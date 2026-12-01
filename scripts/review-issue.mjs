@@ -83,7 +83,7 @@ function renderBody(items, hash) {
     if (items.length > 15) lines.push(`...and ${items.length - 15} more. Comment \`/pending\` to list them.`, "");
   }
   lines.push(
-    "Only the repository owner and collaborators can approve. This issue is maintained by the official-updates workflow.",
+    "Only the repository owner can approve. This issue is created and maintained by the official-updates workflow.",
     "",
     `<!-- pending-hash: ${hash} -->`
   );

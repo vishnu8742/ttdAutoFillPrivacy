@@ -31,7 +31,8 @@ const labels = (issue.labels || []).map((l) => (typeof l === "string" ? l : l.na
 const owner = REPO.split("/")[0];
 const login = (comment.user && comment.user.login) || "";
 const assoc = comment.author_association || "";
-const authorized = login === owner || ["OWNER", "MEMBER", "COLLABORATOR"].includes(assoc);
+const issueAuthor = (issue.user && issue.user.login) || "";
+const authorized = issueAuthor === "github-actions[bot]" && (login === owner || assoc === "OWNER");
 
 if (!labels.includes("ttd-approval") || !authorized) {
   console.log("Issue or commenter not authorised; skipping.");
