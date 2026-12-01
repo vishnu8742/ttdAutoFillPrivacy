@@ -112,9 +112,19 @@
       <b>We do not invent dates.</b> TTD release dates and prices change, and a wrong date can
       cost you a booking. Always confirm on
       <a href="https://tirupatibalaji.ap.gov.in/" target="_blank" rel="noopener noreferrer">tirupatibalaji.ap.gov.in</a>
-      before you plan. This page explains how the system works and how to prepare; it is not a
-      live date tracker.
+      before you plan. A date appears in the table below only after it has been verified against
+      an official TTD post.
     </div>
+
+    <section class="live-block" aria-labelledby="official-updates">
+      <h2 id="official-updates">Latest official updates</h2>
+      <p class="status-line" id="ttd-status">Loading official updates&hellip;</p>
+      <div id="verified-wrap"></div>
+      <h3>Recent official announcements</h3>
+      <ul class="announce-list" id="announce-list"><li class="empty-note">Loading&hellip;</li></ul>
+      <p class="data-note">Source: <a href="https://news.tirumala.org/" target="_blank" rel="noopener noreferrer">TTD News</a>. Announcements are mirrored from the official feed; release dates are shown only after verification. Always confirm on the official TTD portal.</p>
+      <noscript><p class="empty-note">Enable JavaScript to see the latest official updates, or read <a href="https://news.tirumala.org/">TTD News</a> directly.</p></noscript>
+    </section>
 
     <h2>How TTD release dates work</h2>
     <p>TTD releases advance booking quotas for future months on announced dates and times.
@@ -243,5 +253,113 @@
     and no trackers from anywhere else.</small>
   </footer>
 </div>
+
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function teSpan(text) { var s = el("span", "te", text); s.lang = "te"; return s; }
+  function istDate(iso) {
+    if (!iso) return "";
+    var p = String(iso).slice(0, 10).split("-");
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return String(iso);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-IN",
+      { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+  function istTime(t) {
+    if (!t) return "Time TBA";
+    var p = String(t).split(":"), h = Number(p[0]), m = Number(p[1] || 0);
+    var ap = h >= 12 ? "PM" : "AM", hh = h % 12 || 12;
+    return hh + ":" + String(m).padStart(2, "0") + " " + ap + " IST";
+  }
+  function stamp(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric",
+      hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+  }
+  function getJSON(url) {
+    return fetch(url, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  Promise.all([getJSON("data/announcements.json"), getJSON("data/verified.json")]).then(function (res) {
+    var ann = res[0], ver = res[1];
+    var status = document.getElementById("ttd-status");
+    var wrap = document.getElementById("verified-wrap");
+    var list = document.getElementById("announce-list");
+    if (!wrap || !list) return;
+
+    if (status) {
+      status.textContent = (ann && ann.generatedAt)
+        ? "Official announcements last updated: " + stamp(ann.generatedAt)
+        : "Could not load the latest updates. See the official TTD news.";
+    }
+
+    var today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+    var items = ((ver && ver.items) || []).filter(function (i) { return i && i.date && i.date >= today; });
+    items.sort(function (a, b) { return (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")); });
+
+    if (items.length) {
+      var tableWrap = el("div", "tablewrap");
+      var table = el("table", "verified-table");
+      var thead = el("thead"), trh = el("tr");
+      ["Date", "Time", "Quota", "Official source"].forEach(function (h) { trh.appendChild(el("th", null, h)); });
+      thead.appendChild(trh); table.appendChild(thead);
+      var tbody = el("tbody");
+      items.forEach(function (it) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, istDate(it.date)));
+        tr.appendChild(el("td", null, istTime(it.time)));
+        var q = el("td");
+        q.appendChild(el("strong", null, it.quota || it.labelEn || "Darshan"));
+        if (it.labelTe) q.appendChild(teSpan(it.labelTe));
+        else if (it.titleTe) q.appendChild(teSpan(it.titleTe));
+        if (it.labelEn) q.appendChild(el("small", null, it.labelEn));
+        tr.appendChild(q);
+        var s = el("td");
+        if (it.source) {
+          var a = el("a", null, "TTD post");
+          a.href = it.source; a.target = "_blank"; a.rel = "noopener noreferrer";
+          s.appendChild(a);
+        }
+        tr.appendChild(s);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody); tableWrap.appendChild(table);
+      wrap.appendChild(tableWrap);
+      if (ver.updatedAt) wrap.appendChild(el("p", "status-line", "Verified dates last updated: " + stamp(ver.updatedAt)));
+    } else {
+      wrap.appendChild(el("div", "empty-note",
+        "No release dates have been verified yet. Check the official announcements below, then confirm on the TTD portal."));
+    }
+
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var posts = ((ann && ann.items) || []).slice(0, 10);
+    if (!posts.length) {
+      list.appendChild(el("li", "empty-note", "No recent booking announcements were found."));
+      return;
+    }
+    posts.forEach(function (p) {
+      var li = el("li", "announce-item");
+      var a = el("a", null, p.titleEn || p.titleTe || "TTD announcement");
+      a.href = p.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      if (p.titleEn && p.titleTe) li.appendChild(teSpan(p.titleTe));
+      li.appendChild(el("small", null, istDate(p.published) + " \u00b7 TTD News"));
+      list.appendChild(li);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
