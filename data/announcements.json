@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:22:24.071Z",
+  "generatedAt": "2026-12-04T08:03:38.362Z",
   "source": "https://news.tirumala.org",
   "usedRssFallback": false,
   "items": [
@@ -62,58 +62,6 @@
           "confidence": 0.8,
           "label": "• December 8: Donor Darshan quota tickets will be released at 10 AM.",
           "matched": "December 8"
-        }
-      ]
-    },
-    {
-      "id": 338377,
-      "titleEn": "FEBRUARY 2027 DARSHAN AND ACCOMMODATION ONLINE QUOTA RELEASE SCHEDULE",
-      "titleTe": "ఫిబ్రవరి నెల దర్శన మరియు వసతి కోటా విడుదల వివరాలు",
-      "link": "https://news.tirumala.org/february-2027-darshan-and-accommodation-online-quota-release-schedule-_-%e0%b0%ab%e0%b0%bf%e0%b0%ac%e0%b1%8d%e0%b0%b0%e0%b0%b5%e0%b0%b0%e0%b0%bf-%e0%b0%a8%e0%b1%86%e0%b0%b2-%e0%b0%a6%e0%b0%b0%e0%b1%8d/",
-      "published": "2026-11-14T19:17:13",
-      "categories": [
-        "Featured",
-        "Featured Posts",
-        "Press Releases",
-        "Top Stories"
-      ],
-      "snippet": "Tirumala, 14 November 2026: TTD will release the online quota of various darshan tickets, Arjitha Sevas and accommodation for the month of February 2027 as per the following schedule.The online quota of Arjitha Seva tickets (Suprabhatam, Th",
-      "candidates": [
-        {
-          "date": "2026-11-18",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Seva",
-          "confidence": 0.8,
-          "label": "The online quota of Arjitha Seva tickets (Suprabhatam, Thomala, Archana and Ashtadala Pada Padmaradhana Sevas) will be released on November 18 at 10 AM.",
-          "matched": "November 18"
-        },
-        {
-          "date": "2026-11-21",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Seva",
-          "confidence": 0.8,
-          "label": "The online quota of Kalyanotsavam, Unjal Seva, Arjitha Brahmotsavam and Sahasra Deepalankara Seva tickets will be released on November 21 at 10 AM.",
-          "matched": "November 21"
-        },
-        {
-          "date": "2026-11-23",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Srivani",
-          "confidence": 0.8,
-          "label": "The quota of Angapradakshinam tokens will be released on November 23 at 10 AM while Srivani Trust darshan tickets will be released at 11 AM and",
-          "matched": "November 23"
-        },
-        {
-          "date": "2026-11-24",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "₹300 Special Entry",
-          "confidence": 0.8,
-          "label": "The online quota of Rs.300 Special Entry Darshan tickets will be released on November 24 at 10 AM while the accommodation quota for Tirumala and Tirupati will b",
-          "matched": "November 24"
         }
       ]
     }
