@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-12-04T08:03:38.362Z",
+  "generatedAt": "2026-12-08T18:48:02.796Z",
   "source": "https://news.tirumala.org",
   "usedRssFallback": false,
   "items": [
+    {
+      "id": 340191,
+      "titleEn": "TTD EO RELEASES THREE BOOKS ON THE DEVOTIONAL LITERATURE OF HARIDASAS",
+      "titleTe": "హరిదాసుల భక్తి సాహిత్యానికి అక్షర నీరాజనం.. మూడు అమూల్య గ్రంథాలను ఆవిష్కరించిన టీటీడీ ఈవో",
+      "link": "https://news.tirumala.org/ttd-eo-releases-three-books-on-the-devotional-literature-of-haridasas-_-%e0%b0%b9%e0%b0%b0%e0%b0%bf%e0%b0%a6%e0%b0%be%e0%b0%b8%e0%b1%81%e0%b0%b2-%e0%b0%ad%e0%b0%95%e0%b1%8d%e0%b0%a4%e0%b0%bf-%e0%b0%b8/",
+      "published": "2026-12-08T11:36:54",
+      "categories": [
+        "Brahmotsavams",
+        "Featured",
+        "Featured Posts",
+        "General News",
+        "Top Stories"
+      ],
+      "snippet": "Tirupati, December 08, 2026: TTD Executive Officer Sri Muddada Ravichandra released three spiritual books published by the TTD Dasa Sahitya Project during the Mutyapu Pandiri Vahanam procession at Tiruchanoor on Tuesday morning. The books a",
+      "candidates": [
+        {
+          "date": "2026-12-08",
+          "time": "",
+          "rangeEnd": "",
+          "quota": "",
+          "confidence": 0.5,
+          "label": "Tirupati, December 08, 2026: TTD Executive Officer Sri Muddada Ravichandra released three spiritual books published by the TTD Dasa Sahitya Project during the M",
+          "matched": "December 08, 2026"
+        }
+      ]
+    },
     {
       "id": 339151,
       "titleEn": "VAIKUNTHA DWARA DARSHAN TICKETS AND TOKENS RELEASE SCHEDULE",
