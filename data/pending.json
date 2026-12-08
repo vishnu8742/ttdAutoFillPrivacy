@@ -1,22 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:55:30.300Z",
+  "generatedAt": "2026-12-08T04:29:53.090Z",
   "source": "https://news.tirumala.org",
-  "items": [
-    {
-      "id": "339151-2026-12-07-15:00",
-      "postId": 339151,
-      "titleEn": "VAIKUNTHA DWARA DARSHAN TICKETS AND TOKENS RELEASE SCHEDULE",
-      "titleTe": "వైకుంఠ ద్వార దర్శనాల టికెట్లు, టోకెన్ల విడుదల వివరాలు",
-      "link": "https://news.tirumala.org/%e0%b0%b5%e0%b1%88%e0%b0%95%e0%b1%81%e0%b0%82%e0%b0%a0-%e0%b0%a6%e0%b1%8d%e0%b0%b5%e0%b0%be%e0%b0%b0-%e0%b0%a6%e0%b0%b0%e0%b1%8d%e0%b0%b6%e0%b0%a8%e0%b0%be%e0%b0%b2-%e0%b0%9f%e0%b0%bf%e0%b0%95/",
-      "published": "2026-11-27T12:42:14",
-      "date": "2026-12-07",
-      "time": "15:00",
-      "rangeEnd": "",
-      "quota": "E-DIP / Slotted Sarva Darshan",
-      "confidence": 0.8,
-      "labelEn": "• December 7: Slotted Sarva Darshan tokens will be allotted through E-DIP at 3 PM.",
-      "labelTe": "",
-      "sourceLine": "• December 7: Slotted Sarva Darshan tokens will be allotted through E-DIP at 3 PM."
-    }
-  ]
+  "items": []
 }
