@@ -1,8 +1,35 @@
 {
-  "generatedAt": "2026-12-09T21:23:25.787Z",
+  "generatedAt": "2026-12-11T07:41:32.670Z",
   "source": "https://news.tirumala.org",
   "usedRssFallback": false,
   "items": [
+    {
+      "id": 340755,
+      "titleEn": "TTD EO RELEASES FOUR SPIRITUAL BOOKS",
+      "titleTe": "నాలుగు ఆధ్యాత్మిక గ్రంథాలను ఆవిష్కరించిన టీటీడీ ఈవో",
+      "link": "https://news.tirumala.org/ttd-eo-releases-four-spiritual-books-_-%e0%b0%a8%e0%b0%be%e0%b0%b2%e0%b1%81%e0%b0%97%e0%b1%81-%e0%b0%86%e0%b0%a7%e0%b1%8d%e0%b0%af%e0%b0%be%e0%b0%a4%e0%b1%8d%e0%b0%ae%e0%b0%bf%e0%b0%95-%e0%b0%97/",
+      "published": "2026-12-10T22:11:44",
+      "categories": [
+        "Brahmotsavams",
+        "Events",
+        "Featured",
+        "Featured Posts",
+        "General News",
+        "Top Stories"
+      ],
+      "snippet": "PUBLICATIONS COVER DEVOTIONAL LITERATURE, LIVES OF JAGADGURUS AND GLORY OF TIRUMALATirupati, December 10, 2026: TTD Executive Officer Sri Muddada Ravichandra released four spiritual books on Thursday evening during the Gaja Vahanam processi",
+      "candidates": [
+        {
+          "date": "2026-12-10",
+          "time": "",
+          "rangeEnd": "",
+          "quota": "",
+          "confidence": 0.5,
+          "label": "Tirupati, December 10, 2026: TTD Executive Officer Sri Muddada Ravichandra released four spiritual books on Thursday evening during the Gaja Vahanam procession ",
+          "matched": "December 10, 2026"
+        }
+      ]
+    },
     {
       "id": 340191,
       "titleEn": "TTD EO RELEASES THREE BOOKS ON THE DEVOTIONAL LITERATURE OF HARIDASAS",
