@@ -131,8 +131,9 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
   <div class="head">
     <span class="eyebrow">Unofficial</span>
     <h1>Privacy Policy</h1>
-    <p class="meta"><strong>Effective 17 September 2026</strong> &middot; applies to the browser
-    extension &ldquo;Auto Fill for TTD Bookings (Unofficial)&rdquo; for Chrome, Edge and Firefox.</p>
+    <p class="meta"><strong>Effective 24 December 2026</strong> &middot; current release 1.2.19 &middot;
+    applies to the browser extension &ldquo;Auto Fill for TTD Bookings (Unofficial)&rdquo; for
+    Chrome, Edge and Firefox.</p>
     <p class="meta">Not affiliated with, authorised by, or endorsed by Tirumala Tirupati
     Devasthanams.</p>
   </div>
@@ -147,71 +148,70 @@ browser profile on your own device.</p>
 premium tier. It never blocks your booking and never asks you to pay to use it.</p>
 
 <h2>What the extension stores</h2>
-<p>Only what you enter yourself, in the extension&rsquo;s Settings page:</p>
+<p>Only what you enter yourself in Settings, plus a few local counters:</p>
 <div class="tablewrap">
 <table>
   <thead><tr><th>Data</th><th>Why it exists</th></tr></thead>
   <tbody>
-    <tr><td>Full name, age and gender of each family member</td><td>To fill the pilgrim rows of the booking form</td></tr>
-    <tr><td>Photo ID type (Aadhaar or Passport) and ID number</td><td>The booking form requires them</td></tr>
-    <tr><td>Email, mobile number, gothram, country, state, city, pincode, address</td><td>The contact section of the booking form</td></tr>
-    <tr><td>Which people are on the current booking, and a few display preferences</td><td>So the extension knows whom to fill</td></tr>
-    <tr><td>Whether you dismissed the support prompt, and a booking reference used only to avoid showing it twice</td><td>So it does not nag you</td></tr>
-    <tr><td>Usage counters: how many times the form was filled, how many fields and characters were entered, how many ID numbers, how many confirmations were seen, and the dates of first and last use</td><td>So the extension can show you what it has saved you, and ask for support against that</td></tr>
+    <tr><td>Family member details: name, age, gender, photo ID type and number</td><td>To fill the pilgrim rows of the booking form</td></tr>
+    <tr><td>Contact details: email, mobile, gothram, country, state, city, pincode, address</td><td>To fill the contact section of the booking form</td></tr>
+    <tr><td>Who is on the current booking and a few display preferences</td><td>So the extension knows whom to fill</td></tr>
+    <tr><td>Support prompt dismissal and a booking reference used only to avoid showing the prompt twice</td><td>So it does not nag you</td></tr>
+    <tr><td>Usage counters: fills, fields, characters, ID numbers, confirmations, and first/last use dates</td><td>To show what it has saved you and ask for support against that</td></tr>
   </tbody>
 </table>
 </div>
 <p class="note"><span class="lab">Sensitive data</span>
 This includes <strong>government identity numbers (Aadhaar / passport)</strong>. Please read
 &ldquo;Where it is stored&rdquo; below before entering them.</p>
-<p>The usage counters are <strong>totals only</strong>. They are numbers like &ldquo;47 fields&rdquo; and
-&ldquo;12,908 characters&rdquo; &mdash; not a log. The extension does not keep a history of when
-you booked, what you typed, or which pages you visited, and the time figure it shows is an
-estimate calculated from those totals, not a measurement of you.</p>
+<p>The usage counters are <strong>totals only</strong> &mdash; not a history or log. ID numbers
+are validated locally before saving and before filling (Aadhaar checksum and passport format);
+an invalid ID is blocked on your device. Nothing is stored or sent by this check.</p>
 
 <h2>Where it is stored</h2>
-<p>In <code>chrome.storage.local</code> &mdash; the extension&rsquo;s private storage area inside
-your browser profile, on your computer. It is:</p>
-<ul>
-  <li><strong>not encrypted.</strong> It sits in your browser profile like saved form data. Anyone
-  with access to your computer and your browser profile can read it. If you share a machine,
-  use a separate browser profile.</li>
-  <li><strong>not synced.</strong> It does not travel to your other devices or to any account.</li>
-  <li><strong>not readable by websites,</strong> including TTD&rsquo;s, and not readable by other
-  extensions.</li>
-</ul>
+<p>In <code>chrome.storage.local</code>, the extension&rsquo;s private storage inside your browser
+profile on your computer. It is <strong>not encrypted</strong>, <strong>not synced</strong>, and
+<strong>not readable by websites or other extensions</strong>. Aadhaar and passport numbers are
+stored locally in plain text in the browser profile; on a shared machine, use a separate browser
+profile.</p>
 
 <h2>What is never done</h2>
 <ul>
-  <li>No data is transmitted anywhere. The extension makes <strong>no network requests at
-  all</strong> &mdash; it has no server to talk to.</li>
-  <li>No analytics, telemetry, crash reporting, fingerprinting or usage tracking.</li>
-  <li>No selling, sharing or transfer of data to anyone, for any purpose.</li>
-  <li>No remote code. All code ships inside the extension package; nothing is fetched or
-  evaluated at runtime.</li>
-  <li>Your booking itself is never read, stored or transmitted. On the confirmation page the
-  extension looks for a reference number <strong>only</strong> to avoid showing its support
-  prompt twice for the same booking, and that reference stays on your device.</li>
+  <li>The extension itself makes <strong>no network requests</strong> and has no server.</li>
+  <li>No data is collected, sold, shared or transmitted by the developer.</li>
+  <li>No analytics, telemetry, crash reporting, fingerprinting or tracking.</li>
+  <li>No remote code: all code ships in the extension package. The <code>scripting</code>
+  permission runs that packaged code on the booking page only when you click Fill, and reads
+  nothing back.</li>
+  <li>External apps or websites (UPI app, WhatsApp, Telegram, Facebook, X, email, Instagram)
+  open only when you click a button or link, under their own privacy policies.</li>
+  <li>Your booking is never read, stored or transmitted. The confirmation reference stays on your
+  device and is used only to avoid showing the support prompt twice for the same booking.</li>
 </ul>
 
-<h2>Permissions, and why each one exists</h2>
+<h2>Permissions</h2>
 <div class="tablewrap">
 <table>
   <thead><tr><th>Permission</th><th>Why</th></tr></thead>
   <tbody>
     <tr><td><code>storage</code></td><td>To save the details above on your device.</td></tr>
-    <tr><td><code>clipboardWrite</code></td><td>So the &ldquo;Copy&rdquo; button on the support screen can copy a UPI ID.</td></tr>
-    <tr><td>Access to <code>ttdevasthanams.ap.gov.in</code> and <code>tirupatibalaji.ap.gov.in</code></td><td>The extension only runs on TTD&rsquo;s booking site, to read the form&rsquo;s fields and type into them. It requests no access to any other website.</td></tr>
+    <tr><td><code>clipboardWrite</code></td><td>To copy a UPI ID from the support screen.</td></tr>
+    <tr><td><code>scripting</code></td><td>To run one packaged click on the booking page when you click Fill form. It runs only on TTD&rsquo;s hosts and reads nothing back.</td></tr>
+    <tr><td>Access to <code>ttdevasthanams.ap.gov.in</code> and <code>tirupatibalaji.ap.gov.in</code></td><td>The extension runs only on TTD&rsquo;s booking site, to read and fill the form. No other websites.</td></tr>
   </tbody>
 </table>
 </div>
 
 <h2>The support prompt</h2>
-<p>After a booking is confirmed, and from the extension menu, the extension can show a UPI QR
-code inviting a voluntary tip to the developer. The QR image is generated on your device.
-<strong>No payment is processed by the extension</strong>, and it never sees whether, or how
-much, you paid. The prompt never blocks a booking and never locks a feature.
-&ldquo;Don&rsquo;t ask again&rdquo; stops it permanently.</p>
+<p>After a confirmed booking, and from the extension menu, the extension may show a voluntary UPI
+QR code generated on your device. It never processes payment or sees whether or how much you
+paid, never blocks a booking or locks a feature, and dismissing it is not permanent &mdash; a
+later successful booking may ask again.</p>
+<p>It also offers an optional <strong>Share instead</strong> builder that creates a share card
+and caption locally from the usage counters; you can edit the caption before sharing. Nothing
+leaves your device unless you choose to share it. On a phone the OS share sheet is used; on
+desktop a third-party app opens only when you click its button. Those services then handle the
+content under their own privacy policies. The share card includes the public link ttdbooking.in.</p>
 
 <h2>Deleting your data</h2>
 <ul>
@@ -221,16 +221,16 @@ much, you paid. The prompt never blocks a booking and never locks a feature.
   the developer &mdash; there is no copy to delete.</li>
 </ul>
 
-<h2>Other people&rsquo;s data</h2>
-<p>If you save details for family members, you are entering another person&rsquo;s identity
-information. Please do so only with their agreement, and take particular care with details
-of children.</p>
-
 <h2>Changes</h2>
-<p>If this policy changes, the new version will be published at this URL with a new effective
-date, and the change will be described in the extension&rsquo;s store listing release notes.</p>
-<p><strong>17 September 2026</strong> &mdash; version 1.1.5 added the local usage counters described
-above. Nothing new is transmitted; there is still no server and no network request of any kind.</p>
+<p>If this policy changes, the new version will be published here with a new effective date and
+noted in the extension&rsquo;s store listing release notes.</p>
+<p><strong>24 December 2026</strong> &mdash; release 1.2.19: added the <code>scripting</code>
+permission for clicking the booking page&rsquo;s own dropdowns when you click Fill, added local
+Aadhaar/passport validation, and clarified the optional share builder and support prompt.
+Nothing new is collected or transmitted; there is no server and the extension itself makes no
+network requests.</p>
+<p><strong>17 September 2026</strong> &mdash; version 1.1.5 added local usage counters. Nothing new
+is transmitted; no server and no network request of any kind.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:vishnu@ttdbooking.in">vishnu@ttdbooking.in</a></p>
