@@ -26,6 +26,7 @@
 
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='27' fill='%23c4800f'/><g transform='translate(14.5 5) scale(0.455)'><path d='M55 20 C50 20 46 24 45 32 L44 150 C44 175 50 195 62 208 C72 218 85 222 100 222 C115 222 128 218 138 208 C150 195 156 175 156 150 L155 32 C154 24 150 20 145 20 C140 20 136 24 135 32 L136 150 C136 168 132 182 124 190 C116 197 108 200 100 200 C92 200 84 197 76 190 C68 182 64 168 64 150 L65 32 C64 24 60 20 55 20 Z' fill='%23ffffff'/><path d='M100 60 C93 84 88 108 88 130 C88 148 93 160 100 166 C107 160 112 148 112 130 C112 108 107 84 100 60 Z' fill='%23f7e2ab'/></g></svg>">
+<script src="assets/theme.js"></script>
 <style>
 :root{
   color-scheme:light dark;
@@ -36,8 +37,13 @@
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
+html[data-theme="dark"]{
+  --paper:#15100c; --panel:#221a14;
+  --ink:#f3ebe0; --body:#c3b6a7; --mute:#9a8b7b;
+  --gold:#e0b45f; --gold-line:rgba(224,180,95,.22); --th:#241c14;
+}
 @media (prefers-color-scheme:dark){
-  :root{
+  html:not([data-theme="light"]){
     --paper:#15100c; --panel:#221a14;
     --ink:#f3ebe0; --body:#c3b6a7; --mute:#9a8b7b;
     --gold:#e0b45f; --gold-line:rgba(224,180,95,.22); --th:#241c14;
@@ -60,6 +66,22 @@ a{color:var(--gold)}
 .topbar .sp{flex:1}
 .topbar a.q{font-size:14px;text-decoration:none;color:var(--mute)}
 .topbar a.q:hover{color:var(--gold)}
+.topbar .theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--gold-line);
+  background:var(--panel);color:var(--gold);cursor:pointer;padding:0;
+  transition:border-color .18s ease,transform .15s ease}
+.topbar .theme-toggle:hover{border-color:var(--gold);transform:translateY(-1px)}
+.topbar .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.topbar .theme-toggle svg{width:18px;height:18px;display:block}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
+  html:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
+}
 
 .head{text-align:center;padding:56px 0 8px}
 .eyebrow{display:inline-flex;align-items:center;gap:11px;
@@ -123,6 +145,10 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;
       <b>Auto&nbsp;Fill for TTD Bookings</b>
     </a>
     <span class="sp"></span>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42"/></svg>
+    </button>
     <a class="q hide-sm" href="./#free">Free forever</a>
     <a class="q hide-sm" href="./#share">Share</a>
     <a class="q" href="mobile.html">Mobile</a>

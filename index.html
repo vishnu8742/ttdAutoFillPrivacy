@@ -30,6 +30,19 @@
 <meta name="twitter:image" content="https://ttdbooking.in/assets/og-image.png">
 
 <meta name="theme-color" content="#fbf7f0">
+<script src="assets/theme.js"></script>
+<script>
+(function(){
+  try{
+    if (localStorage.getItem("ttd_mobile_redirected")) return;
+    var ua = navigator.userAgent || "";
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)) {
+      localStorage.setItem("ttd_mobile_redirected", "1");
+      location.replace("mobile.html");
+    }
+  }catch(e){}
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='27' fill='%23c4800f'/><g transform='translate(14.5 5) scale(0.455)'><path d='M55 20 C50 20 46 24 45 32 L44 150 C44 175 50 195 62 208 C72 218 85 222 100 222 C115 222 128 218 138 208 C150 195 156 175 156 150 L155 32 C154 24 150 20 145 20 C140 20 136 24 135 32 L136 150 C136 168 132 182 124 190 C116 197 108 200 100 200 C92 200 84 197 76 190 C68 182 64 168 64 150 L65 32 C64 24 60 20 55 20 Z' fill='%23ffffff'/><path d='M100 60 C93 84 88 108 88 130 C88 148 93 160 100 166 C107 160 112 148 112 130 C112 108 107 84 100 60 Z' fill='%23f7e2ab'/></g></svg>">
 <style>
 /* ---------- tokens ---------- */
@@ -46,8 +59,16 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
+html[data-theme="dark"]{
+  --paper:#15100c; --paper-2:#1d1610; --panel:#221a14;
+  --ink:#f3ebe0; --body:#c3b6a7; --mute:#9a8b7b;
+  --gold:#e0b45f; --gold-line:rgba(224,180,95,.22); --gold-soft:#6b5527;
+  --band-1:#2a120c; --band-2:#160c08;
+  --shadow:0 30px 60px -34px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.35);
+  --shadow-soft:0 18px 40px -26px rgba(0,0,0,.6);
+}
 @media (prefers-color-scheme:dark){
-  :root{
+  html:not([data-theme="light"]){
     --paper:#15100c; --paper-2:#1d1610; --panel:#221a14;
     --ink:#f3ebe0; --body:#c3b6a7; --mute:#9a8b7b;
     --gold:#e0b45f; --gold-line:rgba(224,180,95,.22); --gold-soft:#6b5527;
@@ -74,7 +95,8 @@ body::before{
 .narrow{max-width:680px;margin-left:auto;margin-right:auto}
 a{color:var(--gold)}
 a:hover{color:var(--flame-1)}
-@media (prefers-color-scheme:dark){a:hover{color:var(--gold)}}
+html[data-theme="dark"] a:hover{color:var(--gold)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) a:hover{color:var(--gold)}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:absolute;left:16px;top:-60px;z-index:60;background:var(--panel);color:var(--ink);
   padding:10px 16px;border-radius:10px;border:1px solid var(--gold-line);text-decoration:none;
@@ -99,29 +121,71 @@ em{font-style:italic}
 .orn svg{color:var(--gold);opacity:.62;flex:none}
 
 /* ---------- header ---------- */
-.topbar{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:22px 0 0}
+.topbar{position:relative;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:22px 0 18px;border-bottom:1px solid var(--gold-line);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
-.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
+.mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;
   background:linear-gradient(145deg,var(--flame-2),var(--flame-1));
   box-shadow:0 4px 12px rgba(196,128,15,.35)}
-.logo b{font:500 15.5px/1 var(--serif);letter-spacing:0}
+.logo b{font:600 16.5px/1 var(--serif);letter-spacing:0}
 .topbar .sp{flex:1}
 .nav{display:flex;align-items:center;gap:22px}
-.nav a{font-size:14px;text-decoration:none;color:var(--mute)}
+.nav a{font-size:14.5px;text-decoration:none;color:var(--mute)}
 .nav a:hover{color:var(--gold)}
 .nav a.now{color:var(--ink)}
+.nav-toggle{display:none;width:42px;height:42px;border:1px solid var(--gold-line);border-radius:12px;
+  background:var(--panel);color:var(--ink);cursor:pointer;padding:0;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;box-shadow:var(--shadow-soft)}
+.nav-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:currentColor;
+  transition:transform .18s var(--ease),opacity .18s var(--ease)}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:42px;height:42px;border-radius:12px;border:1px solid var(--gold-line);
+  background:var(--panel);color:var(--gold);cursor:pointer;padding:0;
+  transition:border-color .18s var(--ease),transform .15s var(--ease),box-shadow .18s var(--ease)}
+.theme-toggle:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:var(--shadow-soft)}
+.theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.theme-toggle svg{width:19px;height:19px;display:block}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
+  html:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
+}
 
 /* ---------- hero ---------- */
 .hero{
-  display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(30px,5vw,64px);
-  align-items:center;padding:60px 0 8px;
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,60px);
+  align-items:center;padding:58px 0 18px;min-height:650px;
 }
-.hero h1{font-size:clamp(37px,6.4vw,62px);line-height:1.03;margin:20px 0 0}
-.hero h1 em{display:block;color:var(--gold);font-size:.82em;margin-top:.16em}
+.hero-backdrop{position:absolute;inset:-40px -4vw -50px;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-backdrop::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(620px 420px at 76% 42%,rgba(217,139,30,.16),transparent 70%),
+    radial-gradient(520px 390px at 56% 88%,rgba(169,121,31,.10),transparent 72%);
+}
+.hero h1{font-size:clamp(44px,7vw,78px);line-height:.98;letter-spacing:-.035em;margin:22px 0 0}
+.hero h1 em{display:block;color:var(--gold);font-size:.69em;line-height:1.03;letter-spacing:-.02em;margin-top:.2em;font-style:italic}
 .lede{font-size:18.5px;line-height:1.7;color:var(--body);max-width:34em;margin-top:20px}
-.hero .lede{margin-left:0}
+.hero .lede{margin-left:0;font-size:17.5px;line-height:1.68;max-width:33em}
+
+.hero-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0;max-width:510px}
+.hero-features div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  text-align:center;padding:13px 10px 12px;border-radius:14px;border:1px solid var(--gold-line);
+  background:linear-gradient(180deg,var(--panel),rgba(169,121,31,.05));
+  color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.25;
+  box-shadow:0 12px 24px -20px rgba(90,50,10,.35)}
+.hero-features svg{width:23px;height:23px;color:var(--gold);flex:none}
 
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.hero .cta{gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
   font:600 15px/1 var(--sans);padding:14px 22px;border-radius:11px;cursor:pointer;
   border:1px solid var(--gold-line);background:var(--panel);color:var(--ink);
@@ -133,9 +197,17 @@ em{font-style:italic}
   background:linear-gradient(140deg,var(--flame-1),var(--flame-2));
   box-shadow:0 8px 22px -8px rgba(180,80,15,.65)}
 .btn.primary:hover{box-shadow:0 14px 30px -10px rgba(180,80,15,.7);transform:translateY(-2px)}
+.hero .btn{padding:13px 18px;border-radius:13px;font-size:14.5px}
+.btn .brand{width:21px;height:21px;flex:none}
+.btn.recommended{outline:2px solid rgba(217,139,30,.22);outline-offset:2px}
 
 .fine{font-size:13.5px;color:var(--mute);margin-top:18px;line-height:1.7}
+.fine-main{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:20px;font-size:14px;color:var(--body)}
+.fine-main .freechip{margin-right:0}
+.fine-sub{margin-top:8px;font-size:13.5px}
 .synonyms{font-size:12.5px;color:var(--mute);margin-top:9px;line-height:1.6;max-width:34em}
+
+
 .freechip{display:inline-flex;align-items:center;gap:6px;
   font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
   border:1px solid var(--gold-line);border-radius:999px;padding:6px 11px;margin-right:8px;
@@ -143,15 +215,15 @@ em{font-style:italic}
 .freechip svg{flex:none}
 
 /* hero art / proof object */
-.hero-art{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:420px}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:540px}
 .hero-art::after{
-  content:"";position:absolute;inset:6% 2% 8%;z-index:0;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(217,139,30,.22),transparent 78%);
-  filter:blur(6px);
+  content:"";position:absolute;inset:4% -4% 4% -2%;z-index:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(217,139,30,.24),transparent 78%);
+  filter:blur(8px);
 }
-.arch-bg{position:absolute;top:-26px;left:50%;transform:translateX(-50%);
-  width:min(430px,92%);height:auto;color:var(--gold);opacity:.18;z-index:0;pointer-events:none}
-.hero .shot{position:relative;z-index:1;max-width:388px;margin:0}
+.arch-bg{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  width:min(470px,96%);height:auto;color:var(--gold);opacity:.2;z-index:0;pointer-events:none}
+.hero .shot{position:relative;z-index:1;max-width:430px;margin:0;width:100%}
 
 /* ---------- product mockups (live UI, not screenshots) ---------- */
 .shot{border-radius:16px;border:1px solid var(--gold-line);overflow:hidden;
@@ -333,8 +405,9 @@ em{font-style:italic}
   box-shadow:var(--shadow);text-align:center}
 .share-box h2{font-size:clamp(26px,4.4vw,35px);line-height:1.16;margin:14px 0 0}
 .share-box .lede{margin:14px auto 0;font-size:16.5px;max-width:34em}
+html[data-theme="dark"] .share-box{background:linear-gradient(165deg,var(--panel),rgba(217,139,30,.05))}
 @media (prefers-color-scheme:dark){
-  .share-box{background:linear-gradient(165deg,var(--panel),rgba(217,139,30,.05))}
+  html:not([data-theme="light"]) .share-box{background:linear-gradient(165deg,var(--panel),rgba(217,139,30,.05))}
 }
 .share-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .share-btns .btn{padding:12px 18px;font-size:14.5px}
@@ -421,9 +494,19 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
-  .hero{grid-template-columns:1fr;text-align:center;padding-top:44px;gap:34px}
+  .nav-toggle{display:inline-flex}
+  .nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;
+    margin-top:4px;padding:8px;border:1px solid var(--gold-line);border-radius:15px;
+    background:var(--panel);box-shadow:var(--shadow-soft)}
+  .nav.open{display:flex}
+  .nav a,.nav a.hide-sm{display:block;padding:12px 14px;border-radius:10px;font-size:15.5px}
+  .nav a:hover{background:var(--paper-2)}
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:42px;gap:34px;min-height:0}
+  .hero-backdrop{inset:40px 0 -70px}
   .hero .lede{margin-left:auto;margin-right:auto}
+  .hero-features{margin-left:auto;margin-right:auto}
   .hero .cta{justify-content:center}
+  .hero .btn{max-width:none}
   .hero-art{order:2;min-height:0}
   .arch-bg{opacity:.14}
   .creds{grid-template-columns:1fr 1fr}
@@ -440,11 +523,17 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
   .share{margin-top:58px}
 }
 @media (max-width:620px){
-  .nav a.hide-sm{display:none}
-  .nav{gap:16px}
-  .logo b{font-size:13.5px;white-space:nowrap}
+  .topbar{gap:8px}
+  .logo{gap:8px}
+  .mark{width:34px;height:34px}
+  .logo b{font-size:13px;white-space:nowrap}
+  .theme-toggle,.nav-toggle{width:38px;height:38px}
   .eyebrow{letter-spacing:.15em}
   .eyebrow::before,.eyebrow::after{display:none}
+  .hero h1{font-size:clamp(38px,11vw,54px)}
+  .hero-features{gap:8px}
+  .hero-features div{padding:11px 6px 10px;font-size:12px}
+  .hero-features svg{width:20px;height:20px}
   .cta{flex-direction:column;align-items:center;gap:10px}
   .cta .btn{width:100%;max-width:320px}
   .lede{font-size:17px}
@@ -625,7 +714,14 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <b>Auto&nbsp;Fill for TTD Bookings</b>
     </a>
     <span class="sp"></span>
-    <nav class="nav" aria-label="Primary">
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#free">Free forever</a>
       <a href="#share">Share</a>
@@ -643,29 +739,57 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 <!-- ============ HERO ============ -->
 <div class="wrap">
 <section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
   <div class="hero-copy reveal">
     <span class="eyebrow">Unofficial &middot; nothing leaves your browser</span>
     <h1>TTD booking autofill.<em>Your family, saved once. The darshan form fills itself.</em></h1>
-    <p class="lede">Quietly remembers who travels with you &mdash; names, ages, photo IDs,
+    <p class="lede">Quickly remembers who travels with you &mdash; names, ages, photo IDs,
     contact details &mdash; and writes them into the TTD booking form in a single click.
     That is <a href="ttd-booking-autofill.html">TTD booking autofill</a>, built for families
     booking Tirumala darshan together.</p>
 
-    <div class="cta">
-      <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <div class="hero-features reveal" role="list" aria-label="At a glance">
+      <div role="listitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Save Your<br>Family Details</span>
+      </div>
+      <div role="listitem">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2 4 13.6h6.2L8.6 22 20 9.8h-6.5L13.2 2z"/></svg>
+        <span>Fill in One<br>Click</span>
+      </div>
+      <div role="listitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></svg>
+        <span>Safe &amp;<br>Private</span>
+      </div>
+    </div>
+
+    <div class="cta" data-install-cta>
+      <a class="btn primary" data-browser="chrome" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">
+        <svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.6 4.9A10 10 0 0 1 12 2z" fill="#ea4335"/><path d="M21.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 17 12a5 5 0 0 0-.34-1.8L21.66 7z" fill="#fbbc05"/><path d="M4.6 4.9 8.17 11A5 5 0 0 0 12 17c.7 0 1.36-.14 1.96-.4L12 22a10 10 0 0 1-7.4-17.1z" fill="#34a853"/><circle cx="12" cy="12" r="4" fill="#4285f4" stroke="#fff" stroke-width="1.5"/></svg>
         Add to Chrome
       </a>
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Add to Edge
-      </a>
-      <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <a class="btn" data-browser="firefox" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">
+        <svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff7a2f"/><path d="M20.3 8.4c-1-2.2-3.1-3.7-5.6-3.7-2.1 0-4 1.1-5 2.9 2.3-.3 4.2.8 5.1 2.6-1.5-.7-3.3-.4-4.6.8-1.1 1-1.5 2.5-1.1 4 .6 2.3 2.7 3.8 5.1 3.8 3.7 0 6.7-2.9 7-6.6.1-1.4-.2-2.7-.9-3.8z" fill="#ffd24a"/><path d="M6.2 5.4C8 3.5 10 2.4 12.3 2.4c2.1 0 4 .8 5.4 2.2-1.7-.2-3.4.2-4.8 1.1-2.7-.5-5.1.5-6.7 2.8-.7 1-1.1 2.1-1.2 3.3-1.4-2.1-1.2-4.4.2-6.4h1z" fill="#b832e8"/><circle cx="14.6" cy="13.2" r="2.1" fill="#5b2a86"/></svg>
         Add to Firefox
       </a>
+      <a class="btn" data-browser="edge" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">
+        <svg class="brand" viewBox="0 0 256 256" aria-hidden="true">
+          <defs>
+            <linearGradient id="edgeBrandA" x1="63.3" y1="84" x2="241.7" y2="84" gradientTransform="matrix(1 0 0 -1 0 266)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0c59a4"/><stop offset="1" stop-color="#114a8b"/></linearGradient>
+            <linearGradient id="edgeBrandC" x1="157.3" y1="161.4" x2="46" y2="40.1" gradientTransform="matrix(1 0 0 -1 0 266)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b9de2"/><stop offset=".2" stop-color="#1595df"/><stop offset=".7" stop-color="#0680d7"/><stop offset="1" stop-color="#0078d4"/></linearGradient>
+            <radialGradient id="edgeBrandE" cx="113.4" cy="570.2" r="202.4" gradientTransform="matrix(-.04 1 2.13 .08 -1179.5 -106.7)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#35c1f1"/><stop offset=".1" stop-color="#34c1ed"/><stop offset=".2" stop-color="#2fc2df"/><stop offset=".3" stop-color="#2bc3d2"/><stop offset=".7" stop-color="#36c752"/></radialGradient>
+            <radialGradient id="edgeBrandF" cx="376.5" cy="568" r="97.3" gradientTransform="matrix(.28 .96 .78 -.23 -303.8 -148.5)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#66eb6e"/><stop offset="1" stop-color="#66eb6e" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M235.7 195.5a93.7 93.7 0 0 1-10.6 4.7 101.9 101.9 0 0 1-35.9 6.4c-47.3 0-88.5-32.5-88.5-74.3a31.5 31.5 0 0 1 16.4-27.3c-42.8 1.8-53.8 46.4-53.8 72.5 0 74 68.1 81.4 82.8 81.4 7.9 0 19.8-2.3 27-4.6l1.3-.4a128.3 128.3 0 0 0 66.6-52.8 4 4 0 0 0-5.3-5.6Z" transform="translate(-4.6 -5)" fill="url(#edgeBrandA)"/>
+          <path d="M110.3 246.3A79.2 79.2 0 0 1 87.6 225a80.7 80.7 0 0 1 29.5-120c3.2-1.5 8.5-4.1 15.6-4a32.4 32.4 0 0 1 25.7 13 31.9 31.9 0 0 1 6.3 18.7c0-.2 24.5-79.6-80-79.6-43.9 0-80 41.6-80 78.2a130.2 130.2 0 0 0 12.1 56 128 128 0 0 0 156.4 67 75.5 75.5 0 0 1-62.8-8Z" transform="translate(-4.6 -5)" fill="url(#edgeBrandC)"/>
+          <path d="M157 153.8c-.9 1-3.4 2.5-3.4 5.6 0 2.6 1.7 5.2 4.8 7.3 14.3 10 41.4 8.6 41.5 8.6a59.6 59.6 0 0 0 30.3-8.3 61.4 61.4 0 0 0 30.4-52.9c.3-22.4-8-37.3-11.3-43.9C228 28.8 182.3 5 132.6 5a128 128 0 0 0-128 126.2c.5-36.5 36.8-66 80-66 3.5 0 23.5.3 42 10a72.6 72.6 0 0 1 30.9 29.3c6.1 10.6 7.2 24.1 7.2 29.5s-2.7 13.3-7.8 19.9Z" transform="translate(-4.6 -5)" fill="url(#edgeBrandE)"/>
+          <path d="M157 153.8c-.9 1-3.4 2.5-3.4 5.6 0 2.6 1.7 5.2 4.8 7.3 14.3 10 41.4 8.6 41.5 8.6a59.6 59.6 0 0 0 30.3-8.3 61.4 61.4 0 0 0 30.4-52.9c.3-22.4-8-37.3-11.3-43.9C228 28.8 182.3 5 132.6 5a128 128 0 0 0-128 126.2c.5-36.5 36.8-66 80-66 3.5 0 23.5.3 42 10a72.6 72.6 0 0 1 30.9 29.3c6.1 10.6 7.2 24.1 7.2 29.5s-2.7 13.3-7.8 19.9Z" transform="translate(-4.6 -5)" fill="url(#edgeBrandF)"/>
+        </svg>
+        Add to Edge
+      </a>
     </div>
-    <p class="fine"><span class="freechip"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.6l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 15.4 6.4 18.6l1.4-6.2L3 8.1l6.4-.6z"/></svg>Free forever</span>no account &middot; no ads &middot; never a paywall<br>Chrome, Edge, Brave and Firefox on desktop &mdash; and <a href="mobile.html"><strong>Edge or Firefox on Android</strong></a> too</p>
+    <p class="fine-main"><span class="freechip"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8zm3 12h12v-1.5H6V20z"/></svg>Free forever</span><span>No account. No ads. Never a paywall.</span></p>
+    <p class="fine fine-sub">Chrome, Edge, Brave and Firefox on desktop &mdash; plus <a href="mobile.html"><strong>Edge or Firefox on Android</strong></a>.</p>
     <p class="synonyms">Also searched as TTD auto fill, TTD autofill, TTD form filler,
     TTD booking helper and <a href="ttd-booking-extension.html">TTD booking extension</a>.</p>
   </div>
@@ -1134,10 +1258,10 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
   </svg>
   <h2>Save the typing for the journey.</h2>
   <p class="lede" style="margin-left:auto;margin-right:auto">Install it once, and every darshan booking after this one takes a click.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
-    <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">Add to Edge</a>
-    <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
+  <div class="cta" data-install-cta>
+    <a class="btn primary" data-browser="chrome" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+    <a class="btn" data-browser="firefox" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
+    <a class="btn" data-browser="edge" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">Add to Edge</a>
   </div>
   <p class="fine" style="text-align:center">Free forever, and it always will be.</p>
 </section>
@@ -1265,6 +1389,59 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
   }
   var copyBtn = $("copyLink");
   if (copyBtn) copyBtn.addEventListener("click", copyLink);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("primary-nav");
+  if (!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", function(){
+    setOpen(!nav.classList.contains("open"));
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", function(e){
+    if (nav.classList.contains("open") && !e.target.closest(".topbar")) setOpen(false);
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function detectBrowser(){
+    var ua = navigator.userAgent || "";
+    if (/EdgA\/|EdgiOS\/|Edg\//i.test(ua)) return "edge";
+    if (/Firefox\/|FxiOS\//i.test(ua)) return "firefox";
+    if (/OPR\/|Opera/i.test(ua)) return "chrome";
+    if (/Chrome\/|CriOS\//i.test(ua)) return "chrome";
+    return "chrome";
+  }
+  var browser = detectBrowser();
+  document.querySelectorAll("[data-install-cta]").forEach(function(group){
+    var target = group.querySelector('[data-browser="' + browser + '"]');
+    if (!target) return;
+    group.querySelectorAll(".btn").forEach(function(btn){
+      btn.classList.remove("primary", "recommended");
+      btn.removeAttribute("aria-current");
+    });
+    target.classList.add("primary", "recommended");
+    target.setAttribute("aria-current", "true");
+    group.insertBefore(target, group.firstChild);
+  });
 })();
 </script>
 
