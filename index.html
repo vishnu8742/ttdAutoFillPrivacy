@@ -129,6 +129,7 @@ em{font-style:italic}
   box-shadow:0 4px 12px rgba(196,128,15,.35)}
 .logo b{font:600 16.5px/1 var(--serif);letter-spacing:0}
 .topbar .sp{flex:1}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
 .nav{display:flex;align-items:center;gap:22px}
 .nav a{font-size:14.5px;text-decoration:none;color:var(--mute)}
 .nav a:hover{color:var(--gold)}
@@ -524,9 +525,11 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 }
 @media (max-width:620px){
   .topbar{gap:8px}
-  .logo{gap:8px}
+  .topbar .sp{display:none}
+  .logo{gap:8px;flex:1 1 0;min-width:0;overflow:hidden}
+  .logo b{font-size:13px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
   .mark{width:34px;height:34px}
-  .logo b{font-size:13px;white-space:nowrap}
+  .topbar-actions{gap:6px}
   .theme-toggle,.nav-toggle{width:38px;height:38px}
   .eyebrow{letter-spacing:.15em}
   .eyebrow::before,.eyebrow::after{display:none}
@@ -714,13 +717,15 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <b>Auto&nbsp;Fill for TTD Bookings</b>
     </a>
     <span class="sp"></span>
-    <button class="theme-toggle" type="button" aria-label="Switch theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42"/></svg>
-    </button>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#free">Free forever</a>
