@@ -192,6 +192,7 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
   border:1px solid var(--gold-line);background:var(--panel);color:var(--ink);
   transition:transform .15s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease);
   -webkit-appearance:none;appearance:none}
+.mobile-cta[hidden]{display:none}
 .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:var(--gold)}
 .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .btn.primary{color:#fff;border-color:transparent;
@@ -792,6 +793,7 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
         </svg>
         Add to Edge
       </a>
+      <a class="btn mobile-cta" data-mobile-cta href="mobile.html" hidden>Looking for mobile?</a>
     </div>
     <p class="fine-main"><span class="freechip"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8zm3 12h12v-1.5H6V20z"/></svg>Free forever</span><span>No account. No ads. Never a paywall.</span></p>
     <p class="fine fine-sub">Chrome, Edge, Brave and Firefox on desktop &mdash; plus <a href="mobile.html"><strong>Edge or Firefox on Android</strong></a>.</p>
@@ -1267,6 +1269,7 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
     <a class="btn primary" data-browser="chrome" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
     <a class="btn" data-browser="firefox" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
     <a class="btn" data-browser="edge" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">Add to Edge</a>
+    <a class="btn mobile-cta" data-mobile-cta href="mobile.html" hidden>Looking for mobile?</a>
   </div>
   <p class="fine" style="text-align:center">Free forever, and it always will be.</p>
 </section>
@@ -1436,6 +1439,10 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
     return "chrome";
   }
   var browser = detectBrowser();
+  var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || "");
+  document.querySelectorAll("[data-mobile-cta]").forEach(function(link){
+    link.hidden = !isMobile;
+  });
   document.querySelectorAll("[data-install-cta]").forEach(function(group){
     var target = group.querySelector('[data-browser="' + browser + '"]');
     if (!target) return;
