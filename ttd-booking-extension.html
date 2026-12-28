@@ -119,6 +119,16 @@
       <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">Add to Edge</a>
       <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
     </div>
+    <section class="store-stats" aria-label="Extension store statistics" aria-live="polite">
+      <p class="store-total"><strong data-total-users>Store stats loading</strong></p>
+      <p class="store-stats-note">Combined reported counts from all three stores; people using more than one may be counted more than once. Firefox reports average daily users, while Chrome and Edge report their listing user counts; store counts may be approximate.</p>
+      <ul class="store-stats-list">
+        <li data-store="chrome"><span>Chrome Web Store</span><span data-store-stats></span></li>
+        <li data-store="edge"><span>Microsoft Edge Add-ons</span><span data-store-stats></span></li>
+        <li data-store="firefox"><span>Firefox Add-ons</span><span data-store-stats></span></li>
+      </ul>
+      <p class="store-stats-updated" data-stats-updated></p>
+    </section>
   </header>
 
   <main id="main">
@@ -265,5 +275,46 @@
     and no trackers from anywhere else.</small>
   </footer>
 </div>
+<script>
+  (async function () {
+    const total = document.querySelector("[data-total-users]");
+    try {
+      const response = await fetch("data/extension-stats.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Stats request failed (${response.status})`);
+      const stats = await response.json();
+      if (stats.totalUsers === null) {
+        total.textContent = "Store stats will appear after the first refresh";
+        return;
+      }
+      if (!Number.isSafeInteger(stats.totalUsers) || !stats.stores || !Number.isFinite(Date.parse(stats.updatedAt))) {
+        throw new Error("Extension store statistics are not available yet");
+      }
+      const stores = [["chrome", "Chrome Web Store"], ["edge", "Microsoft Edge Add-ons"], ["firefox", "Firefox Add-ons"]].map(([key, label]) => {
+        const store = stats.stores[key];
+        if (!store || !Number.isSafeInteger(store.users) || store.users < 0) {
+          throw new Error(`${label} statistics are invalid`);
+        }
+        if (store.rating !== null && (!Number.isFinite(store.rating) || store.rating <= 4.5 || store.rating > 5)) {
+          throw new Error(`${label} rating is invalid`);
+        }
+        return [key, store];
+      });
+      if (stats.totalUsers !== stores.reduce((sum, [, store]) => sum + store.users, 0)) {
+        throw new Error("Combined extension store statistics are inconsistent");
+      }
+      total.textContent = `${stats.totalUsers.toLocaleString()} total users`;
+      for (const [key, store] of stores) {
+        const row = document.querySelector(`[data-store="${key}"] [data-store-stats]`);
+        const rating = store.rating !== null ? ` · ★ ${store.rating}` : "";
+        row.textContent = `${store.users.toLocaleString()} users${rating}`;
+      }
+      document.querySelector("[data-stats-updated]").textContent =
+        `Last updated ${new Date(stats.updatedAt).toLocaleDateString()}`;
+    } catch (error) {
+      total.textContent = "Store stats are temporarily unavailable";
+      console.error("Could not display extension store stats:", error);
+    }
+  })();
+</script>
 </body>
 </html>

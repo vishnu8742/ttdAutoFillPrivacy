@@ -88,6 +88,15 @@ h1 .gold{color:var(--gold)}
 .meta{font-size:13.5px;color:var(--mute);margin-top:14px}
 
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 0}
+.store-stats{max-width:520px;margin:20px auto 0;padding:14px 18px;border:1px solid var(--gold-line);
+  border-radius:14px;background:var(--panel);text-align:left;font-size:13.5px;line-height:1.55}
+.store-total{text-align:center;margin:0 0 4px;color:var(--ink);font-size:18px}
+.store-stats-note,.store-stats-updated{margin:0;color:var(--mute);font-size:12px;text-align:center}
+.store-stats-list{list-style:none;padding:0;margin:10px 0}
+.store-stats-list li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-bottom:1px solid var(--gold-line)}
+.store-stats-list li:last-child{border-bottom:0}
+.store-stats-list li span:last-child{color:var(--ink);font-weight:600;text-align:right}
+.store-stats-updated{font-size:11px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
   font:600 15px/1 var(--sans);padding:13px 22px;border-radius:11px;
   border:1px solid var(--gold-line);background:var(--panel);color:var(--ink);
