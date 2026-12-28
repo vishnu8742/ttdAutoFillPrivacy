@@ -1,14 +1,31 @@
 # TTD official updates: how it works and how to verify
 
-This folder holds data generated from **official TTD news** (`news.tirumala.org`).
+This folder holds data used by the site, including generated official TTD news
+(`news.tirumala.org`).
 
 | File | Written by | Shown on site |
 |---|---|---|
 | `announcements.json` | GitHub Action (automatic) | Yes: recent official announcements (title + link) |
 | `pending.json` | GitHub Action (automatic) | No: candidates waiting for review |
 | `verified.json` | You (manual) | Yes: the "verified release dates" table |
+| `extension-stats.json` | GitHub Action (automatic) | Yes: extension store counts and qualifying ratings |
 
 The pipeline **never** writes `verified.json`. Dates only appear on the website after you approve them.
+
+## Extension store statistics
+
+`extension-stats.json` is refreshed daily by `.github/workflows/extension-stats.yml`.
+The updater reads public listing data from the Chrome Web Store, Microsoft Edge Add-ons,
+and Firefox Add-ons. It writes the sum of their reported counts and each store's count.
+Store ratings are included only when they are greater than 4.5. The combined count can
+include the same person on multiple stores; Firefox reports average daily users, while the
+other stores report their listing's user count.
+
+To refresh it manually, run **Extension store stats** from the Actions tab or run:
+
+```bash
+node scripts/fetch-extension-stats.mjs
+```
 
 ## How a run works
 

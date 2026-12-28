@@ -1,0 +1,9 @@
+{
+  "updatedAt": "",
+  "totalUsers": null,
+  "stores": {
+    "chrome": { "users": null, "rating": null },
+    "edge": { "users": null, "rating": null },
+    "firefox": { "users": null, "rating": null }
+  }
+}
