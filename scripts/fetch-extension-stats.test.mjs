@@ -20,14 +20,17 @@ test("combines store counts and filters ratings from public listing responses", 
       return new Response('<p>1,200 users</p><script>{"ratingValue":4.8}</script>');
     }
     if (url.includes("microsoftedge.microsoft.com")) {
-      return new Response('<p>300 users</p><script>{"ratingValue":4.5}</script>');
+      return new Response('<p>Get the extension</p><script>{"ratingValue":4.5}</script>');
     }
     return Response.json({ average_daily_users: 250, ratings: { average: 4.9 } });
   };
 
   const stats = await fetchStats();
-  assert.equal(stats.totalUsers, 1750);
+  assert.equal(stats.totalUsers, 1450);
+  assert.equal(stats.countsReported, 2);
+  assert.equal(stats.countsComplete, false);
   assert.equal(stats.stores.chrome.rating, 4.8);
   assert.equal(stats.stores.edge.rating, null);
+  assert.equal(stats.stores.edge.users, null);
   assert.equal(stats.stores.firefox.rating, 4.9);
 });

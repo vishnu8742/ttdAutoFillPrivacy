@@ -1,6 +1,8 @@
 {
   "updatedAt": "",
   "totalUsers": null,
+  "countsReported": 0,
+  "countsComplete": false,
   "stores": {
     "chrome": { "users": null, "rating": null },
     "edge": { "users": null, "rating": null },
