@@ -16,10 +16,11 @@ The pipeline **never** writes `verified.json`. Dates only appear on the website 
 
 `extension-stats.json` is refreshed daily by `.github/workflows/extension-stats.yml`.
 The updater reads public listing data from the Chrome Web Store, Microsoft Edge Add-ons,
-and Firefox Add-ons. It writes the sum of their reported counts and each store's count.
-Store ratings are included only when they are greater than 4.5. The combined count can
-include the same person on multiple stores; Firefox reports average daily users, while the
-other stores report their listing's user count.
+and Firefox Add-ons. It writes the sum of available public counts and each store's count.
+Stores that do not publish a parseable count remain visible as "Count not published"; the
+workflow still updates their rating. Ratings are included only when greater than 4.5. The
+combined count can include the same person on multiple stores; Firefox reports average daily
+users, while the other stores report their listing's user count.
 
 To refresh it manually, run **Extension store stats** from the Actions tab or run:
 

@@ -31,7 +31,7 @@ export function countFromText(html, storeName) {
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
     .replace(/\s+/g, " ");
   const match = text.match(/\b([\d][\d,.]*\s*[KMB]?)\s+(?:users?|installs?)\b/i);
-  if (!match) throw new Error(`Could not find a public user count on the ${storeName} listing`);
+  if (!match) return null;
   return parseCount(match[1], storeName);
 }
 
@@ -61,8 +61,10 @@ export function qualifyingRating(rating) {
 
 async function fetchHtmlStore(storeName, url) {
   const html = await fetchText(url);
+  const users = countFromText(html, storeName);
+  if (users === null) console.warn(`No public user count found on the ${storeName} listing`);
   return {
-    users: countFromText(html, storeName),
+    users,
     rating: qualifyingRating(ratingFromText(html)),
   };
 }
@@ -91,17 +93,25 @@ export async function fetchStats() {
     fetchHtmlStore("Microsoft Edge Add-ons", STORES.edge),
     fetchFirefox(),
   ]);
-  const totalUsers = chrome.users + edge.users + firefox.users;
-  if (!Number.isSafeInteger(totalUsers)) throw new Error("Combined store-reported user count is invalid");
+  const stores = { chrome, edge, firefox };
+  const countsReported = Object.values(stores).filter((store) => store.users !== null).length;
+  const totalUsers = countsReported
+    ? Object.values(stores).reduce((sum, store) => sum + (store.users ?? 0), 0)
+    : null;
+  if (totalUsers !== null && !Number.isSafeInteger(totalUsers)) {
+    throw new Error("Combined store-reported user count is invalid");
+  }
   return {
     updatedAt: new Date().toISOString(),
     totalUsers,
-    stores: { chrome, edge, firefox },
+    countsReported,
+    countsComplete: countsReported === Object.keys(stores).length,
+    stores,
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const stats = await fetchStats();
   await writeFile(OUTPUT, `${JSON.stringify(stats, null, 2)}\n`);
-  console.log(`Updated extension stats: ${stats.totalUsers} combined store-reported users`);
+  console.log(`Updated extension stats: ${stats.totalUsers ?? "no"} reported users from ${stats.countsReported} stores`);
 }
