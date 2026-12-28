@@ -314,7 +314,9 @@
           : `${stats.totalUsers.toLocaleString()} reported users across ${countsReported} stores`;
       for (const [key, store] of stores) {
         const row = document.querySelector(`[data-store="${key}"] [data-store-stats]`);
-        const rating = store.rating !== null ? ` · ★ ${store.rating}` : "";
+        const roundedRating = store.rating === null ? null : Number(store.rating.toFixed(1));
+        const ratingText = roundedRating === null ? "" : roundedRating > 4.5 ? roundedRating.toFixed(1) : ">4.5";
+        const rating = ratingText ? ` · ★ ${ratingText}` : "";
         const users = store.users === null ? "Count not published" : `${store.users.toLocaleString()} users`;
         row.textContent = `${users}${rating}`;
       }
