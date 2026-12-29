@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-29T11:36:30.176Z",
-  "totalUsers": 11060,
-  "countsReported": 2,
-  "countsComplete": false,
+  "updatedAt": "2026-12-29T16:43:42.017Z",
+  "totalUsers": 11173,
+  "countsReported": 3,
+  "countsComplete": true,
   "stores": {
     "chrome": {
       "users": 10000,
       "rating": 4.9
     },
     "edge": {
-      "users": null,
+      "users": 41,
       "rating": null
     },
     "firefox": {
-      "users": 1060,
+      "users": 1132,
       "rating": 4.6667
     }
   }

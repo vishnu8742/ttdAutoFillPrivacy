@@ -23,6 +23,11 @@ async function fetchText(url) {
 }
 
 export function countFromText(html, storeName) {
+  const microdataTag = html.match(/<meta\b[^>]*\bitemprop=["']userInteractionCount["'][^>]*>/i);
+  if (microdataTag) {
+    const content = microdataTag[0].match(/\bcontent=["']([^"']+)["']/i);
+    if (content) return parseCount(content[1], storeName);
+  }
   const text = html
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
