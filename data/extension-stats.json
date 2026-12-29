@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T04:10:58.550Z",
-  "totalUsers": 11015,
+  "updatedAt": "2026-12-29T11:36:30.176Z",
+  "totalUsers": 11060,
   "countsReported": 2,
   "countsComplete": false,
   "stores": {
@@ -13,7 +13,7 @@
       "rating": null
     },
     "firefox": {
-      "users": 1015,
+      "users": 1060,
       "rating": 4.6667
     }
   }
