@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:48:47.770Z",
+  "generatedAt": "2026-12-29T17:24:52.728Z",
   "source": "https://news.tirumala.org",
   "usedRssFallback": false,
   "items": [
@@ -53,32 +53,6 @@
           "confidence": 0.8,
           "label": "The quota for Special Entry Darshan (SED) tickets will be released online on December 24 at 10 AM and the Accommodation Quota for Tirumala and Tirupati at 3 PM.",
           "matched": "December 24"
-        }
-      ]
-    },
-    {
-      "id": 341007,
-      "titleEn": "TTD RELEASES FOUR BOOKS ON SPIRITUALITY AND KNOWLEDGE",
-      "titleTe": "గరుడ వాహనసేవలో ఎమ్మెల్యే పులివర్తి నాని, టీటీడీ జేఈవోల చేతుల మీదుగా ఆవిష్కరణ",
-      "link": "https://news.tirumala.org/ttd-releases-four-books-on-spirituality-and-knowledge-_-%e0%b0%97%e0%b0%b0%e0%b1%81%e0%b0%a1-%e0%b0%b5%e0%b0%be%e0%b0%b9%e0%b0%a8%e0%b0%b8%e0%b1%87%e0%b0%b5%e0%b0%b2%e0%b1%8b-%e0%b0%8e%e0%b0%ae/",
-      "published": "2026-12-11T22:07:31",
-      "categories": [
-        "Brahmotsavams",
-        "Featured",
-        "Featured Posts",
-        "General News",
-        "Top Stories"
-      ],
-      "snippet": "BOOKS UNVEILED BY CHANDRAGIRI MLA PULIVARTHI NANI AND TTD JEO’S DURING GARUDA VAHANAMTirupati, December 11, 2026: TTD released four books during the Garuda Vahanam procession of Sri Padmavathi Ammavaru at Tiruchanoor on Friday evening. Chan",
-      "candidates": [
-        {
-          "date": "2026-12-11",
-          "time": "",
-          "rangeEnd": "",
-          "quota": "",
-          "confidence": 0.5,
-          "label": "Tirupati, December 11, 2026: TTD released four books during the Garuda Vahanam procession of Sri Padmavathi Ammavaru at Tiruchanoor on Friday evening. Chandragi",
-          "matched": "December 11, 2026"
         }
       ]
     }
