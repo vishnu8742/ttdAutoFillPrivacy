@@ -15,10 +15,14 @@ const MAX_POSTS = 30;
 const MAX_PENDING = 80;
 const UA = "ttdbooking.in updates bot (unofficial; +https://ttdbooking.in/)";
 
+const SENIOR_RULE = /senior\s*citizens?|old\s*age|elderly/i;
+const ANGA_RULE = /anga\s*pradakshinam/i;
+
 const STRONG = [
   /release/i, /booking/i, /tickets?\b/i, /quota/i, /e-?dip/i,
-  /srivani/i, /angapradakshinam/i, /special entry/i,
+  /srivani/i, ANGA_RULE, /special entry/i,
   /accommodation/i, /room booking/i, /darshan tickets?/i, /seva tickets?/i,
+  /\bsevas?\b/i, /arjitha/i, SENIOR_RULE,
 ];
 const NEGATIVE = [
   /^total pilgrims/i, /pilgrims who had darshan/i, /^tonsures/i, /national library/i,
@@ -26,6 +30,7 @@ const NEGATIVE = [
 const THEME = [
   /darshan/i, /seva/i, /room/i, /accommodation/i,
   /srivani/i, /vaikun/i, /tirumala/i, /tirupati/i, /devotees?/i,
+  ANGA_RULE, SENIOR_RULE,
 ];
 
 const QUOTA_RULES = [
@@ -33,14 +38,14 @@ const QUOTA_RULES = [
   [/(?:₹|rs\.?\s*)300|300\s*rupees/i, "₹300 Special Entry"],
   [/(?:₹|rs\.?\s*)500|500\s*rupees/i, "₹500 quota"],
   [/e-?dip/i, "E-DIP / Slotted Sarva Darshan"],
-  [/angapradakshinam/i, "Angapradakshinam"],
-  [/senior citizen/i, "Senior citizen"],
+  [ANGA_RULE, "Angapradakshinam"],
+  [SENIOR_RULE, "Senior citizen / old age"],
   [/\bnri\b/i, "NRI"],
   [/room|accommodation/i, "Accommodation"],
   [/donor/i, "Donor darshan"],
   [/break darshan/i, "Break Darshan"],
   [/token/i, "Tokens"],
-  [/seva/i, "Seva"],
+  [/\bsevas?\b|arjitha/i, "Seva"],
 ];
 
 const MONTHS = {
@@ -299,13 +304,13 @@ async function main() {
     const { titleEn, titleTe } = splitTitle(title);
     const plainTitle = stripHtml(title);
     const postDate = new Date(p.date);
-    const titleStrong = /release|booking|ticket|quota|e-?dip|srivani|token/i.test(plainTitle);
+    const titleStrong = /release|booking|tickets?|quota|e-?dip|srivani|token|sevas?|arjitha|anga\s*pradakshinam|senior\s*citizens?|old\s*age|elderly/i.test(plainTitle);
     const lines = htmlToLines(content || excerpt);
     const candidates = extractCandidates(lines, { date: postDate }, titleStrong);
 
     // Keep only booking/release posts for the public announcement list.
     const keepForPage = candidates.length > 0
-      || /release|booking|quota|tickets?|e-?dip|srivani|accommodation/i.test(plainTitle);
+      || /release|booking|quota|tickets?|e-?dip|srivani|accommodation|sevas?|arjitha|anga\s*pradakshinam|senior\s*citizens?|old\s*age|elderly/i.test(plainTitle);
     if (!keepForPage) continue;
 
     const cats = (p.categories || []).map((id) => categories.get(id)).filter(Boolean);
