@@ -1,14 +1,55 @@
 {
-  "generatedAt": "2026-12-29T17:24:52.728Z",
+  "generatedAt": "2026-12-31T11:53:26.395Z",
   "source": "https://news.tirumala.org",
   "usedRssFallback": false,
   "items": [
     {
-      "id": 341050,
-      "titleEn": "MARCH 2027 DARSHAN AND ACCOMMODATION QUOTA DETAILS",
-      "titleTe": "మార్చి నెల దర్శన మరియు వసతి కోటా విడుదల వివరాలు",
-      "link": "https://news.tirumala.org/march-2027-darshan-and-accommodation-quota-details-_-%e0%b0%ae%e0%b0%be%e0%b0%b0%e0%b1%8d%e0%b0%9a%e0%b0%bf-%e0%b0%a8%e0%b1%86%e0%b0%b2-%e0%b0%a6%e0%b0%b0%e0%b1%8d%e0%b0%b6%e0%b0%a8-%e0%b0%ae%e0%b0%b0/",
-      "published": "2026-12-12T15:43:40",
+      "id": 342065,
+      "titleEn": "GRAND POURNAMI GARUDA SEVA OF SRI GOVINDARAJA SWAMI",
+      "titleTe": "వైభ‌వంగా శ్రీ గోవిందరాజస్వామివారి పౌర్ణమి గరుడసేవ",
+      "link": "https://news.tirumala.org/%e0%b0%b5%e0%b1%88%e0%b0%ad%e0%b0%b5%e0%b0%82%e0%b0%97%e0%b0%be-%e0%b0%b6%e0%b1%8d%e0%b0%b0%e0%b1%80-%e0%b0%97%e0%b1%8b%e0%b0%b5%e0%b0%bf%e0%b0%82%e0%b0%a6%e0%b0%b0%e0%b0%be%e0%b0%9c%e0%b0%b8/",
+      "published": "2026-12-24T19:13:38",
+      "categories": [
+        "Events",
+        "Featured",
+        "Featured Posts",
+        "Temple News",
+        "Top Stories"
+      ],
+      "snippet": "Tirupati, December 24, 2026: The Pournami Garuda Seva was held grandly at Sri Govindarajaswami Temple in Tirupati on Thursday. From 6 PM to 8 PM, Sri Govindarajaswami blessed devotees while taking a procession on Garuda Vahanam along the fo",
+      "candidates": [
+        {
+          "date": "2026-12-24",
+          "time": "",
+          "rangeEnd": "",
+          "quota": "Seva",
+          "confidence": 0.6,
+          "label": "Tirupati, December 24, 2026: The Pournami Garuda Seva was held grandly at Sri Govindarajaswami Temple in Tirupati on Thursday.",
+          "matched": "December 24, 2026"
+        }
+      ]
+    },
+    {
+      "id": 341977,
+      "titleEn": "POURNAMI GARUDA SEVA CANCELLED ON DECEMBER 24",
+      "titleTe": "డిసెంబర్ 24న పౌర్ణ‌మి గరుడసేవ రద్దు",
+      "link": "https://news.tirumala.org/pournami-garuda-seva-cancelled-on-december-24-_-%e0%b0%a1%e0%b0%bf%e0%b0%b8%e0%b1%86%e0%b0%82%e0%b0%ac%e0%b0%b0%e0%b1%8d-24%e0%b0%a8-%e0%b0%aa%e0%b1%8c%e0%b0%b0%e0%b1%8d%e0%b0%a3%e0%b0%ae/",
+      "published": "2026-12-23T18:44:06",
+      "categories": [
+        "Featured",
+        "Featured Posts",
+        "Press Releases",
+        "Top Stories"
+      ],
+      "snippet": "Tirumala, 23 December 2025: Tirumala Tirupati Devasthanams (TTD) has cancelled the Pournami Garuda Seva scheduled to be held at the Srivari Temple in Tirumala on December 24.It is customary for TTD to organise Garuda Seva every month on the",
+      "candidates": []
+    },
+    {
+      "id": 341591,
+      "titleEn": "DHANURMASAM BEGINS ON DECEMBER 16",
+      "titleTe": "నేటి నుండి జనవరి 14వ తేదీ వరకు ధనుర్మాసం",
+      "link": "https://news.tirumala.org/%e0%b0%a8%e0%b1%87%e0%b0%9f%e0%b0%bf-%e0%b0%a8%e0%b1%81%e0%b0%82%e0%b0%a1%e0%b0%bf-%e0%b0%9c%e0%b0%a8%e0%b0%b5%e0%b0%b0%e0%b0%bf-14%e0%b0%b5-%e0%b0%a4%e0%b1%87%e0%b0%a6%e0%b1%80-%e0%b0%b5%e0%b0%b0/",
+      "published": "2026-12-16T18:37:58",
       "categories": [
         "Events",
         "Featured",
@@ -16,45 +57,34 @@
         "Press Releases",
         "Top Stories"
       ],
-      "snippet": "Tirumala, 12 December 2026: TTD will release the online quota of various darshan tickets and accommodation for the month of March next as detailed below.Arjitha Seva Tickets on December 19The online quota for Arjitha Sevas of Tirumala Sri V",
+      "snippet": "TIRUPPAVAI TO REPLACE SUPRABHATAM FROM DECEMBER 17-JANURAY 14 SRI KRISHNA SWAMY TO GET EKANTA SEVA IN THE PLACE BHOGA SRINIVASA Tirumala, 16 December 2026: The auspicious Dhanurmasam commenced in Sri Venkateswara Swamy Temple at Tirumala at",
       "candidates": [
         {
-          "date": "2026-12-19",
-          "time": "10:00",
+          "date": "2026-12-17",
+          "time": "",
           "rangeEnd": "",
           "quota": "Seva",
-          "confidence": 0.8,
-          "label": "The online quota for Arjitha Sevas of Tirumala Sri Venkateswara Swamy, including Suprabhatam, Thomala, Archana and Ashtadala Pada Padmaradhana, will be released",
-          "matched": "December 19"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Seva",
-          "confidence": 0.8,
-          "label": "Tickets for Kalyanotsavam, Unjal Seva, Arjitha Brahmotsavam, Sahasra Deepalankara Seva and Srivari Teppotsavams will be released online on December 22 at 10 AM.",
-          "matched": "December 22"
-        },
-        {
-          "date": "2026-12-23",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Srivani",
-          "confidence": 0.8,
-          "label": "The quota for Angapradakshinam tokens will be released on December 23 at 10 AM while the quota for Srivani Trust darshan tickets will be released at 11 AM and t",
-          "matched": "December 23"
-        },
-        {
-          "date": "2026-12-24",
-          "time": "10:00",
-          "rangeEnd": "",
-          "quota": "Accommodation",
-          "confidence": 0.8,
-          "label": "The quota for Special Entry Darshan (SED) tickets will be released online on December 24 at 10 AM and the Accommodation Quota for Tirumala and Tirupati at 3 PM.",
-          "matched": "December 24"
+          "confidence": 0.45,
+          "label": "From December 17 onwards, Tiruppavai will be recited in place of the Suprabhata Seva performed inside Tirumala temple.",
+          "matched": "December 17"
         }
       ]
+    },
+    {
+      "id": 341367,
+      "titleEn": "SRIVARI SEVAKS RENDER DEDICATED SERVICES DURING PADMAVATHI AMMAVARI BRAHMOTSAVAMS",
+      "titleTe": "అమ్మవారి బ్రహ్మోత్సవాల్లో అంకితభావంతో శ్రీవారి సేవకుల సేవలు",
+      "link": "https://news.tirumala.org/srivari-sevaks-render-dedicated-services-during-padmavathi-ammavari-brahmotsavams-_-%e0%b0%85%e0%b0%ae%e0%b1%8d%e0%b0%ae%e0%b0%b5%e0%b0%be%e0%b0%b0%e0%b0%bf-%e0%b0%ac%e0%b1%8d%e0%b0%b0%e0%b0%b9/",
+      "published": "2026-12-14T16:32:41",
+      "categories": [
+        "Brahmotsavams",
+        "Featured",
+        "Featured Posts",
+        "General News",
+        "Top Stories"
+      ],
+      "snippet": "SELFLESS SERVICE TO THOUSANDS OF DEVOTEES WITH THE SPIRIT OF “MANAVA SEVE MADHAVA SEVA”• 400 Srivari Sevaks serve devotees every day during Brahmotsavams.• 1,000 Sevaks participate in services on Panchami Theertham.• Services provided durin",
+      "candidates": []
     }
   ]
 }
