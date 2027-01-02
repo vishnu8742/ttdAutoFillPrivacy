@@ -125,6 +125,9 @@ small{color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--gold-line);border-radius:14px;padding:18px 20px}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;font-size:14.5px;color:var(--body)}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .18s ease,transform .15s ease}
+a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+a.card h3{color:var(--ink)}
 
 .tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--gold-line);border-radius:13px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}

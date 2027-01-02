@@ -1,0 +1,67 @@
+# Auto Fill for TTD Bookings (Unofficial)
+
+> Free, unofficial browser extension that saves your family's pilgrim and contact details once and fills supported TTD (Tirumala Tirupati Devasthanams) online booking forms locally in your browser.
+
+Publisher: Blipp Informatics
+Website: https://ttdbooking.in/
+Privacy policy: https://ttdbooking.in/privacy.html
+About: https://ttdbooking.in/about.html
+Contact: vishnu@ttdbooking.in
+
+## Important
+
+Not affiliated with, authorised by or endorsed by Tirumala Tirupati Devasthanams (TTD).
+The extension never submits a booking, never pays, never solves captchas, never bypasses queues and never guarantees a slot.
+All saved data stays in chrome.storage.local in the user's browser profile. Storage is not encrypted. There is no server, no account, no analytics, no advertising and no network request made by the extension itself.
+
+## Pricing
+
+Free forever. No paywall, no subscription, no premium tier, no ads. A voluntary support note may appear once after a confirmed booking and never blocks a booking or locks a feature.
+
+## Supported browsers
+
+- Chrome (desktop)
+- Edge (desktop and Android)
+- Brave (desktop, via Chrome Web Store)
+- Firefox (desktop and Android, version 142+ on Android)
+
+## Supported TTD booking forms
+
+- Special Entry Darshan (SED / SPAT): https://ttdbooking.in/ttd-special-entry-darshan-autofill.html
+- Arjitha Seva and Virtual Seva: https://ttdbooking.in/ttd-seva-autofill.html
+- Angapradakshinam: https://ttdbooking.in/ttd-angapradakshinam-autofill.html
+- Senior Citizen / old age darshan quota: https://ttdbooking.in/ttd-senior-citizen-darshan-autofill.html
+- TTD accommodation / rooms: https://ttdbooking.in/ttd-accommodation-autofill.html
+- Srivani Trust darshan: https://ttdbooking.in/ttd-srivani-autofill.html
+- Srivari Seva and Group Seva: https://ttdbooking.in/ttd-srivari-seva-autofill.html
+
+## What gets filled
+
+- Pilgrim rows: name, age, gender, photo ID type (Aadhaar or Passport) and ID number.
+- Contact block: email, mobile, gothram, country, state, city or district, pincode and address.
+- Up to six pilgrims per booking, matching TTD's limit; users tick who is travelling.
+- ID numbers are validated locally (Aadhaar Verhoeff checksum and 12-digit/leading-digit rules; basic passport format check) in Settings and before filling.
+
+## Install links
+
+- Chrome Web Store: https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj
+- Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg
+- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/
+- Firefox for Android: https://addons.mozilla.org/android/addon/auto-fill-for-ttd-bookings/
+
+## Key pages
+
+- Home: https://ttdbooking.in/
+- TTD booking extension: https://ttdbooking.in/ttd-booking-extension.html
+- TTD booking autofill: https://ttdbooking.in/ttd-booking-autofill.html
+- Mobile / Android support: https://ttdbooking.in/mobile.html
+- Compare alternatives: https://ttdbooking.in/ttd-booking-autofill-alternatives.html
+- TTD booking release dates: https://ttdbooking.in/ttd-booking-release-dates.html
+- How to book Tirumala darshan online fast: https://ttdbooking.in/how-to-book-tirumala-darshan-online-fast.html
+- TTD darshan ticket types: https://ttdbooking.in/ttd-darshan-ticket-types.html
+- TTD darshan ID and Aadhaar rules: https://ttdbooking.in/ttd-darshan-aadhaar-id-rules.html
+- TTD booking for family: https://ttdbooking.in/ttd-booking-for-family.html
+
+## Languages
+
+Website guides are available in English, Telugu (te), Tamil (ta) and Hindi (hi).

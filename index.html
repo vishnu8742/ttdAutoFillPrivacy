@@ -560,12 +560,42 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Auto Fill for TTD Bookings",
-  "alternateName": "TTD Booking Autofill",
+  "alternateName": ["TTD Booking Autofill", "TTD Autofill Extension", "Auto Fill for TTD Bookings (Unofficial)"],
   "url": "https://ttdbooking.in/",
   "image": "https://ttdbooking.in/assets/og-image.png",
-  "description": "A free, unofficial browser extension that saves your family's details once and fills the TTD (Tirumala Tirupati Devasthanams) darshan booking form in a single click. Free forever, no paywall, no server, no account, no analytics — nothing leaves your browser.",
+  "screenshot": "https://ttdbooking.in/assets/og-image.png",
+  "description": "A free, unofficial browser extension that saves your family's details once and fills supported TTD (Tirumala Tirupati Devasthanams) booking forms in a single click. Supports Special Entry Darshan, Arjitha and Virtual Seva, Angapradakshinam, Senior Citizen darshan, Accommodation, Srivani and Srivari Seva forms. Free forever, no paywall, no server, no account, no analytics — nothing leaves your browser.",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Chrome, Edge, Brave, Firefox, Edge for Android, Firefox for Android",
+  "softwareVersion": "1.2.25",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Blipp Informatics",
+    "url": "https://ttdbooking.in/about.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Blipp Informatics",
+    "url": "https://ttdbooking.in/about.html"
+  },
+  "sameAs": [
+    "https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj",
+    "https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg",
+    "https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/"
+  ],
+  "downloadUrl": "https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj",
+  "featureList": [
+    "TTD Special Entry Darshan (SED / SPAT) autofill",
+    "TTD Arjitha Seva and Virtual Seva autofill",
+    "TTD Angapradakshinam autofill",
+    "TTD Senior Citizen darshan autofill",
+    "TTD accommodation / room booking autofill",
+    "TTD Srivani Trust darshan autofill",
+    "TTD Srivari Seva and Group Seva autofill",
+    "Local-only storage with no server or network requests",
+    "Aadhaar and passport local ID validation",
+    "Chrome, Edge, Brave, Firefox and Android support"
+  ],
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -648,7 +678,7 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       "name": "Is there a TTD booking autofill extension?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. This is a free, unofficial browser extension for Chrome, Edge, Brave and Firefox — plus Edge and Firefox on Android — that fills the TTD and Tirumala darshan booking form from details you save once. It is independent and not affiliated with TTD."
+        "text": "Yes. Auto Fill for TTD Bookings is a free, unofficial browser extension for Chrome, Edge, Brave and Firefox — plus Edge and Firefox on Android — that fills supported TTD booking forms including Special Entry Darshan, Arjitha and Virtual Seva, Angapradakshinam, Senior Citizen darshan, Accommodation, Srivani, and Srivari Seva forms from details you save once. It is independent and not affiliated with TTD."
       }
     },
     {
@@ -873,8 +903,8 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
         <span class="fi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg></span>
         <h3>Never blocks your booking</h3>
         <p>No pop-up, countdown or &ldquo;pay to continue&rdquo;. A voluntary support note may
-        appear once after a confirmed booking; it never blocks anything, and
-        &ldquo;Don&rsquo;t ask again&rdquo; removes it for good.</p>
+        appear once after a confirmed booking; it never blocks anything, and dismissing it is
+        not a permanent opt-out &mdash; a later successful booking may ask again.</p>
       </div>
     </div>
 
@@ -1162,8 +1192,8 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
     <p>Yes, completely and permanently. Every feature is open from the first booking. There
     is no paywall, no subscription, no premium tier and no ads. It never blocks your booking
     and never asks you to pay to use it. A voluntary support note may appear once after a
-    confirmed booking, but it never blocks anything and &ldquo;Don&rsquo;t ask again&rdquo;
-    dismisses it for good.</p>
+    confirmed booking, but it never blocks anything, and dismissing it is not a permanent
+    opt-out &mdash; a later successful booking may ask again.</p>
   </details>
 
   <details>
@@ -1208,10 +1238,12 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 
   <details>
     <summary>Is there a TTD booking autofill extension?</summary>
-    <p>Yes. This is a free, unofficial browser extension for Chrome, Edge, Brave and
-    Firefox &mdash; and for Edge and Firefox on Android &mdash; that fills the TTD and
-    Tirumala darshan booking form from details you save once. It is independent and not
-    affiliated with TTD.</p>
+    <p>Yes. Auto Fill for TTD Bookings is a free, unofficial browser extension for Chrome,
+    Edge, Brave and Firefox &mdash; and for Edge and Firefox on Android &mdash; that fills
+    supported TTD booking forms including Special Entry Darshan, Arjitha and Virtual Seva,
+    Angapradakshinam, Senior Citizen darshan, Accommodation, Srivani and Srivari Seva from
+    details you save once. See the <a href="ttd-booking-autofill-alternatives.html">comparison
+    with other TTD autofill extensions</a>. It is independent and not affiliated with TTD.</p>
   </details>
 
   <details>
@@ -1300,7 +1332,9 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <a href="te/" hreflang="te" lang="te">తెలుగు</a>
       <a href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
       <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
-      <a href="privacy.html">Privacy policy</a>
+            <a href="ttd-booking-autofill-alternatives.html">Compare alternatives</a>
+      <a href="about.html">About</a>
+<a href="privacy.html">Privacy policy</a>
       <a href="mailto:vishnu@ttdbooking.in">Contact</a>
     </nav>
     <small>ttdbooking.in &mdash; an independent project, not affiliated with, authorised by
