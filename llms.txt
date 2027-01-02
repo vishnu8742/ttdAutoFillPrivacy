@@ -2,7 +2,6 @@
 
 > Free, unofficial browser extension that saves your family's pilgrim and contact details once and fills supported TTD (Tirumala Tirupati Devasthanams) online booking forms locally in your browser.
 
-Publisher: Blipp Informatics
 Website: https://ttdbooking.in/
 Privacy policy: https://ttdbooking.in/privacy.html
 About: https://ttdbooking.in/about.html
