@@ -61,6 +61,13 @@ Free forever. No paywall, no subscription, no premium tier, no ads. A voluntary 
 - TTD darshan ID and Aadhaar rules: https://ttdbooking.in/ttd-darshan-aadhaar-id-rules.html
 - TTD booking for family: https://ttdbooking.in/ttd-booking-for-family.html
 
+## New tools and platform pages
+
+- Practice form (safe mock form, not TTD): https://ttdbooking.in/practice-form.html
+- TTD autofill for Microsoft Edge: https://ttdbooking.in/ttd-autofill-for-edge.html
+- TTD autofill for Firefox: https://ttdbooking.in/ttd-autofill-for-firefox.html
+- Free without paywall: https://ttdbooking.in/ttd-autofill-without-paywall.html
+
 ## Languages
 
 Website guides are available in English, Telugu (te), Tamil (ta) and Hindi (hi).

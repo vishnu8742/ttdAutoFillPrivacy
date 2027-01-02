@@ -1069,6 +1069,23 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
 </section>
 </div>
 
+<!-- ============ REVIEWS ============ -->
+<section class="share" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="share-box reveal">
+      <span class="eyebrow">Trusted by families</span>
+      <h2 id="reviews-title">Using it already? Rate it on your store.</h2>
+      <p class="lede" id="review-stats">Trusted by families on Chrome, Edge and Firefox. A quick rating helps another pilgrim find it.</p>
+      <div class="share-btns">
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/genalfpafblaephdhdnbdfehfphgkalj" target="_blank" rel="noopener noreferrer">Rate on Chrome</a>
+        <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/auto-fill-for-ttd-booking/fnbfkcioembmflmmddignolebacphpcg" target="_blank" rel="noopener noreferrer">Rate on Edge</a>
+        <a class="btn" href="https://addons.mozilla.org/firefox/addon/auto-fill-for-ttd-bookings/" target="_blank" rel="noopener noreferrer">Rate on Firefox</a>
+        <a class="btn" href="practice-form.html">Try practice form</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SHARE ============ -->
 <section class="share" id="share" aria-labelledby="share-title">
   <div class="wrap">
@@ -1332,7 +1349,9 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
       <a href="te/" hreflang="te" lang="te">తెలుగు</a>
       <a href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
       <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
-            <a href="ttd-booking-autofill-alternatives.html">Compare alternatives</a>
+                  <a href="practice-form.html">Practice form</a>
+      <a href="ttd-autofill-without-paywall.html">Free forever</a>
+<a href="ttd-booking-autofill-alternatives.html">Compare alternatives</a>
       <a href="about.html">About</a>
 <a href="privacy.html">Privacy policy</a>
       <a href="mailto:vishnu@ttdbooking.in">Contact</a>
@@ -1431,6 +1450,20 @@ footer small{display:block;max-width:44em;margin:0 auto;font-size:13px;line-heig
   }
   var copyBtn = $("copyLink");
   if (copyBtn) copyBtn.addEventListener("click", copyLink);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var target = document.getElementById("review-stats");
+  if (!target) return;
+  fetch("data/extension-stats.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(stats){
+      if (!stats || !Number.isSafeInteger(stats.totalUsers) || stats.totalUsers <= 0) return;
+      target.textContent = "Trusted by " + stats.totalUsers.toLocaleString() + "+ reported users across Chrome, Edge and Firefox. A quick rating helps another pilgrim find it.";
+    })
+    .catch(function(){});
 })();
 </script>
 <script>

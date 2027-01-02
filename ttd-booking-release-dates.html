@@ -108,7 +108,7 @@
     <p class="lede">TTD opens advance booking windows in cycles, and popular darshan quotas can
     fill within minutes. Here is how the release dates work, where to verify them, and how to
     be ready before one opens.</p>
-    <span class="checked">Last checked 1 December 2026 &middot; confirm all dates on the official TTD portal</span>
+    <span class="checked">Last checked 2 January 2027 &middot; confirm all dates on the official TTD portal</span>
   </header>
 
   <main id="main">
@@ -121,6 +121,11 @@
       before you plan. A date appears in the table below only after it has been verified against
       an official TTD post.
     </div>
+
+    <section class="countdown" id="next-release" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Next verified release window</h2>
+      <div id="countdown-body"><p class="countdown-meta">Checking verified release dates&hellip;</p></div>
+    </section>
 
     <section class="live-block" aria-labelledby="official-updates">
       <h2 id="official-updates">Latest official updates</h2>
@@ -251,7 +256,9 @@
       <a href="ttd-booking-release-dates.html">Release dates</a>
       <a href="how-to-book-tirumala-darshan-online-fast.html">Book fast</a>
       <a href="ttd-darshan-ticket-types.html">Ticket types</a>
-            <a href="ttd-booking-autofill-alternatives.html">Compare alternatives</a>
+                  <a href="practice-form.html">Practice form</a>
+      <a href="ttd-autofill-without-paywall.html">Free forever</a>
+<a href="ttd-booking-autofill-alternatives.html">Compare alternatives</a>
       <a href="about.html">About</a>
 <a href="privacy.html">Privacy policy</a>
       <a href="mailto:vishnu@ttdbooking.in">Contact</a>
@@ -299,6 +306,62 @@
       .catch(function () { return null; });
   }
 
+  var countdownTimer = null;
+  function renderCountdown(items) {
+    var body = document.getElementById("countdown-body");
+    if (!body) return;
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    while (body.firstChild) body.removeChild(body.firstChild);
+    if (!items.length) {
+      body.appendChild(el("p", "countdown-meta",
+        "No upcoming verified release window yet. Check the official announcements below, then confirm on TTD's official portal."));
+      return;
+    }
+    var next = items[0];
+    var time = next.time || "10:00";
+    var target = new Date(next.date + "T" + time + ":00+05:30");
+    var metaText = (next.quota || "Darshan") + " — " + istDate(next.date) + " at " + istTime(next.time) + " IST";
+    body.appendChild(el("p", "countdown-meta", metaText));
+    if (next.labelEn) body.appendChild(el("p", "countdown-note", next.labelEn));
+    if (isNaN(target.getTime())) {
+      body.appendChild(el("p", "countdown-note", "Time is not confirmed yet. Confirm on TTD's official portal."));
+      return;
+    }
+    if (target.getTime() <= Date.now()) {
+      body.appendChild(el("p", "countdown-note", "That window has already opened. Confirm current availability on TTD's official portal."));
+      return;
+    }
+    var timer = el("div", "countdown-timer");
+    var units = [["days", "Days"], ["hours", "Hours"], ["minutes", "Minutes"], ["seconds", "Seconds"]];
+    var refs = {};
+    units.forEach(function (u) {
+      var box = el("div", "countdown-unit");
+      var b = el("b", null, "00");
+      box.appendChild(b);
+      box.appendChild(el("span", null, u[1]));
+      timer.appendChild(box);
+      refs[u[0]] = b;
+    });
+    body.appendChild(timer);
+    body.appendChild(el("p", "countdown-note",
+      "Countdown uses the last verified TTD announcement. Always confirm on TTD's official portal."));
+    function paint() {
+      var diff = Math.max(0, target.getTime() - Date.now());
+      var sec = Math.floor(diff / 1000);
+      refs.days.textContent = String(Math.floor(sec / 86400));
+      refs.hours.textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+      refs.minutes.textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      refs.seconds.textContent = String(sec % 60).padStart(2, "0");
+      if (diff <= 0) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        body.appendChild(el("p", "countdown-note", "The verified window is opening now. Check TTD's official portal."));
+      }
+    }
+    paint();
+    countdownTimer = setInterval(paint, 1000);
+  }
+
   Promise.all([getJSON("data/announcements.json"), getJSON("data/verified.json")]).then(function (res) {
     var ann = res[0], ver = res[1];
     var status = document.getElementById("ttd-status");
@@ -315,6 +378,7 @@
     var today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
     var items = ((ver && ver.items) || []).filter(function (i) { return i && i.date && i.date >= today; });
     items.sort(function (a, b) { return (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")); });
+    renderCountdown(items);
 
     if (items.length) {
       var tableWrap = el("div", "tablewrap");
